@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Folded Earth 1408x792 reference geometry. -->
+    <dimen name="status_bar_height">60dp</dimen>
+    <dimen name="status_bar_height_default">60dp</dimen>
+    <dimen name="status_bar_height_landscape">60dp</dimen>
+    <dimen name="status_bar_height_portrait">60dp</dimen>
+    <dimen name="car_qs_header_system_icons_area_height">60dp</dimen>
+
+    <dimen name="navigation_bar_height">120dp</dimen>
+    <dimen name="navigation_bar_height_landscape">120dp</dimen>
+    <dimen name="navigation_bar_height_car_mode">120dp</dimen>
+    <dimen name="navigation_bar_height_landscape_car_mode">120dp</dimen>
+</resources>

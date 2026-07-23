@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TaskPanel
+    id="cards_panel"
+    controller="@xml/folded_earth_cards_panel_controller"
+    defaultVariant="@id/opened"
+    displayId="0">
+
+    <Restart policy="DEFAULT" maxRetry="3" />
+    <TaskBehavior taskProperties="UNTRIMMABLE" />
+
+    <Variant id="@+id/cards_base">
+        <Layer layer="2" />
+        <Bounds
+            left="@dimen/fe_cards_left"
+            top="@dimen/fe_cards_top"
+            width="@dimen/fe_cards_width"
+            height="@dimen/fe_home_panel_height" />
+        <Corner radius="@dimen/fe_panel_corner_radius" />
+        <Focus onTransition="false" />
+    </Variant>
+
+    <Variant
+        id="@+id/cards_opened"
+        parent="@id/cards_base">
+        <Visibility isVisible="true" />
+        <Alpha alpha="1.0" />
+    </Variant>
+
+    <Variant
+        id="@+id/cards_closed"
+        parent="@id/cards_base">
+        <Visibility isVisible="false" />
+        <Alpha alpha="0.0" />
+    </Variant>
+
+    <Transitions>
+        <Transition
+            onEvent="_System_OnHomeEvent"
+            toVariant="@id/cards_opened" />
+
+        <Transition
+            onEvent="_System_TaskOpenEvent"
+            onEventTokens="panelId=app_panel"
+            fromVariant="@id/cards_opened"
+            toVariant="@id/cards_closed" />
+
+        <Transition
+            onEvent="_System_TaskPanelEmptyEvent"
+            onEventTokens="panelId=app_panel"
+            fromVariant="@id/cards_closed"
+            toVariant="@id/cards_opened" />
+
+        <Transition
+            onEvent="_System_TaskOpenEvent"
+            onEventTokens="panelId=cards_panel"
+            fromVariant="@id/cards_closed"
+            toVariant="@id/cards_opened" />
+
+        <Transition
+            onEvent="_System_BeforeUserSwitch"
+            toVariant="@id/cards_closed" />
+
+        <Transition
+            onEvent="_System_UserSwitchComplete"
+            toVariant="@id/cards_opened" />
+
+        <Transition
+            onEvent="_System_KeyguardShown"
+            toVariant="@id/cards_closed" />
+
+        <Transition
+            onEvent="_System_KeyguardHidden"
+            toVariant="@id/cards_opened" />
+    </Transitions>
+</TaskPanel>

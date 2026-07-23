@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SystemBar
+    id="status"
+    barZOrder="1"
+    defaultVariant="@id/status_open"
+    hideForKeyboard="false"
+    type="status">
+
+    <Variant id="@+id/status_base">
+        <Bounds
+            left="0"
+            top="0"
+            width="100%"
+            height="@*android:dimen/status_bar_height" />
+    </Variant>
+
+    <Variant
+        id="@+id/status_open"
+        parent="@id/status_base">
+        <Visibility isVisible="true" />
+    </Variant>
+
+    <Variant
+        id="@+id/status_closed"
+        parent="@id/status_base">
+        <Visibility isVisible="false" />
+    </Variant>
+
+    <Transitions>
+        <Transition
+            onEvent="_System_Show_Panel"
+            onEventTokens="panelId=status"
+            toVariant="@id/status_open" />
+
+        <Transition
+            onEvent="_System_Hide_Panel"
+            onEventTokens="panelId=status"
+            toVariant="@id/status_closed" />
+    </Transitions>
+</SystemBar>

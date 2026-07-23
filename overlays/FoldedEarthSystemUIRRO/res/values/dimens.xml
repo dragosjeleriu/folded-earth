@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Locked 1408x792 Phase 0 geometry. -->
+    <dimen name="fe_map_left">16dp</dimen>
+    <dimen name="fe_map_top">61dp</dimen>
+    <dimen name="fe_map_width">688dp</dimen>
+    <dimen name="fe_home_panel_height">602dp</dimen>
+
+    <dimen name="fe_cards_left">712dp</dimen>
+    <dimen name="fe_cards_top">61dp</dimen>
+    <dimen name="fe_cards_width">680dp</dimen>
+
+    <dimen name="fe_panel_corner_radius">16dp</dimen>
+</resources>

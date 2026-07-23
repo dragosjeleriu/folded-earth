@@ -12,6 +12,14 @@ PRODUCT_COPY_FILES += \
 # Retain the complete stock AAOS multi-display product.
 $(call inherit-product, device/generic/car/sdk_car_md_x86_64.mk)
 
+# Folded Earth application and runtime resource overlays.
+PRODUCT_PACKAGES += \
+    FoldedEarthHome \
+    FoldedEarthFrameworkRRO \
+    FoldedEarthLauncherRRO \
+    FoldedEarthCarServiceRRO \
+    FoldedEarthSystemUIRRO
+
 # Scalable UI requires this system feature.
 PRODUCT_COPY_FILES += \
     packages/services/Car/car_product/dewd/android.software.car.splitscreen_multitasking.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.software.car.splitscreen_multitasking.xml

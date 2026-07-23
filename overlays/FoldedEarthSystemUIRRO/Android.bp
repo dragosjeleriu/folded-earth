@@ -1,0 +1,18 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+runtime_resource_overlay {
+    name: "FoldedEarthSystemUIRRO",
+    resource_dirs: ["res"],
+    certificate: "platform",
+    manifest: "AndroidManifest.xml",
+    system_ext_specific: true,
+
+    static_libs: [
+        "com_android_car_scalableui_flags_lib",
+    ],
+    flags_packages: [
+        "com_android_car_scalableui_flags",
+    ],
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folded_earth_default_role" translatable="false">DEFAULT</string>
+
+    <string name="folded_earth_map_component" translatable="false">
+        com.foldedearth.home/.FoldedEarthMapActivity
+    </string>
+
+    <string name="folded_earth_cards_component" translatable="false">
+        com.foldedearth.home/.FoldedEarthCardsActivity
+    </string>
+</resources>

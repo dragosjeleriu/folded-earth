@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <bool name="config_enableScalableUI">true</bool>
+    <bool name="config_enableClearBackStack">false</bool>
+    <bool name="config_enableSafeAreaAndToolbarPerDisplay">false</bool>
+
+    <!--
+        Legacy bars remain available if the extended-panel flag is disabled.
+        With trunk_staging, the flag is enabled and the SystemBar panels below
+        take ownership of the bars.
+    -->
+    <bool name="config_enableTopSystemBar">true</bool>
+    <bool
+        name="config_enableTopSystemBar"
+        android:featureFlag="com.android.car.scalableui.enable_ext_panel_updates">false</bool>
+
+    <bool name="config_enableBottomSystemBar">true</bool>
+    <bool
+        name="config_enableBottomSystemBar"
+        android:featureFlag="com.android.car.scalableui.enable_ext_panel_updates">false</bool>
+
+    <bool name="config_enableLeftSystemBar">false</bool>
+    <bool name="config_enableRightSystemBar">false</bool>
+
+    <integer name="config_systemBarSuwBehavior">1</integer>
+
+    <!-- Active configuration for trunk_staging. -->
+    <array
+        name="window_states"
+        android:featureFlag="com.android.car.scalableui.enable_ext_panel_updates">
+        <item>@xml/folded_earth_app_panel</item>
+        <item>@xml/folded_earth_map_panel</item>
+        <item>@xml/folded_earth_cards_panel</item>
+        <item>@xml/folded_earth_status_bar</item>
+        <item>@xml/folded_earth_nav_bar</item>
+    </array>
+
+    <!-- Fallback when extended SystemBar panels are unavailable. -->
+    <array name="window_states">
+        <item>@xml/folded_earth_app_panel</item>
+        <item>@xml/folded_earth_map_panel</item>
+        <item>@xml/folded_earth_cards_panel</item>
+    </array>
+
+    <string-array name="config_default_activities" translatable="false">
+        <item>map_panel;com.foldedearth.home/.FoldedEarthMapActivity</item>
+        <item>cards_panel;com.foldedearth.home/.FoldedEarthCardsActivity</item>
+    </string-array>
+
+    <string-array name="config_untrimmable_activities" translatable="false">
+        <item>com.foldedearth.home/.FoldedEarthMapActivity</item>
+        <item>com.foldedearth.home/.FoldedEarthCardsActivity</item>
+    </string-array>
+</resources>

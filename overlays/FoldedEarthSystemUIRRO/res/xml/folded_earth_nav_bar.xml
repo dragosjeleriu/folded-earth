@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SystemBar
+    id="nav"
+    barZOrder="10"
+    defaultVariant="@id/nav_open"
+    hideForKeyboard="true"
+    type="navigation">
+
+    <Variant id="@+id/nav_base">
+        <Bounds
+            left="0"
+            bottom="100%"
+            width="100%"
+            height="@*android:dimen/navigation_bar_height" />
+    </Variant>
+
+    <Variant
+        id="@+id/nav_open"
+        parent="@id/nav_base">
+        <Visibility isVisible="true" />
+    </Variant>
+
+    <Variant
+        id="@+id/nav_closed"
+        parent="@id/nav_base">
+        <Visibility isVisible="false" />
+    </Variant>
+
+    <Transitions>
+        <Transition
+            onEvent="_System_Show_Panel"
+            onEventTokens="panelId=nav"
+            toVariant="@id/nav_open" />
+
+        <Transition
+            onEvent="_System_Hide_Panel"
+            onEventTokens="panelId=nav"
+            toVariant="@id/nav_closed" />
+    </Transitions>
+</SystemBar>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_isUsingAutoTaskStackWindowing">true</bool>
+
+    <string name="config_driverHomeComponent" translatable="false">
+        com.android.car.carlauncher/.CarLauncher
+    </string>
+
+    <string name="config_passengerHomeComponent" translatable="false">
+        com.android.car.carlauncher/.CarLauncher
+    </string>
+</resources>

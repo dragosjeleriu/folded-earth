@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TaskPanel
+    id="app_panel"
+    defaultVariant="@id/app_closed"
+    displayId="0"
+    role="@string/folded_earth_default_role">
+
+    <Variant id="@+id/app_base">
+        <Layer layer="100" />
+
+        <Bounds
+            left="0"
+            top="0"
+            topOffset="@*android:dimen/status_bar_height"
+            width="100%"
+            bottom="100%"
+            bottomOffset="@*android:dimen/navigation_bar_height" />
+
+        <SafeBounds
+            left="0"
+            top="0"
+            topOffset="@*android:dimen/status_bar_height"
+            width="100%"
+            bottom="100%"
+            bottomOffset="@*android:dimen/navigation_bar_height" />
+    </Variant>
+
+    <Variant
+        id="@+id/app_opened"
+        parent="@id/app_base">
+        <Visibility isVisible="true" />
+        <Alpha alpha="1.0" />
+    </Variant>
+
+    <Variant
+        id="@+id/app_closed"
+        parent="@id/app_base">
+        <Visibility isVisible="false" />
+        <Alpha alpha="0.0" />
+    </Variant>
+
+    <Transitions>
+        <Transition
+            onEvent="_System_TaskOpenEvent"
+            onEventTokens="panelId=app_panel"
+            toVariant="@id/app_opened" />
+
+        <Transition
+            onEvent="_System_OnHomeEvent"
+            toVariant="@id/app_closed" />
+
+        <Transition
+            onEvent="_System_TaskPanelEmptyEvent"
+            onEventTokens="panelId=app_panel"
+            toVariant="@id/app_closed" />
+
+        <Transition
+            onEvent="_System_BeforeUserSwitch"
+            toVariant="@id/app_closed" />
+    </Transitions>
+</TaskPanel>

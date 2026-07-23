@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Controller id="folded_earth_cards_panel_controller">
+    <ControllerName>
+        com.android.systemui.car.wm.scalableui.panel.controller.BaseTaskPanelController
+    </ControllerName>
+
+    <PersistentActivity>
+        @string/folded_earth_cards_component
+    </PersistentActivity>
+
+    <DefaultComponent>
+        @string/folded_earth_cards_component
+    </DefaultComponent>
+</Controller>
