@@ -1,0 +1,23 @@
+#
+# Folded Earth
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# PRODUCT_COPY_FILES keeps the first source assigned to a destination.
+# Add our config before inheriting the stock product so it wins.
+PRODUCT_COPY_FILES += \
+    vendor/foldedearth/emulator/config.ini.folded_earth_md:config.ini
+
+# Retain the complete stock AAOS multi-display product.
+$(call inherit-product, device/generic/car/sdk_car_md_x86_64.mk)
+
+# Scalable UI requires this system feature.
+PRODUCT_COPY_FILES += \
+    packages/services/Car/car_product/dewd/android.software.car.splitscreen_multitasking.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.software.car.splitscreen_multitasking.xml
+
+PRODUCT_NAME := folded_earth_car_x86_64
+PRODUCT_DEVICE := emulator_car64_x86_64
+PRODUCT_BRAND := Android
+PRODUCT_MODEL := Folded Earth multi-display emulator
+PRODUCT_MANUFACTURER := Folded Earth
