@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Folded Earth palette -->
+    <color name="fe_ink">#FF1A1F1C</color>
+    <color name="fe_forest">#FF3A4639</color>
+    <color name="fe_forest_light">#FF56634D</color>
+    <color name="fe_moss">#FF8EA368</color>
+    <color name="fe_moss_dim">#FF66794F</color>
+    <color name="fe_paper">#FFE7E2D6</color>
+    <color name="fe_paper_highlight">#FFF7F2E7</color>
+    <color name="fe_slate">#FF2D3648</color>
+    <color name="fe_slate_light">#FF46546A</color>
+    <color name="fe_terracotta">#FFC24E3A</color>
+    <color name="fe_terracotta_dark">#FF9E3525</color>
+    <color name="fe_near_black">#FF0F1214</color>
+    <color name="fe_disabled">#FF6B7280</color>
+
+    <!-- Semantic colors -->
+    <color name="fe_surface">@color/fe_near_black</color>
+    <color name="fe_surface_raised">#FF151C1A</color>
+    <color name="fe_text_on_dark">#FFF7F3EA</color>
+    <color name="fe_text_secondary_on_dark">#FFD6D0C4</color>
+    <color name="fe_text_on_paper">#FF18201D</color>
+    <color name="fe_text_secondary_on_paper">#FF4A514A</color>
+    <color name="fe_route">#FFF0F2D7</color>
+    <color name="fe_route_edge">#FF728054</color>
+    <color name="fe_lake">#FF243E59</color>
+    <color name="fe_divider">#33E7E2D6</color>
+    <color name="fe_card_stroke">#334F6057</color>
+    <color name="fe_focus">#FFF7F2E7</color>
+    <color name="fe_pressed_scrim">#26000000</color>
+    <color name="fe_disabled_scrim">#660F1214</color>
+</resources>

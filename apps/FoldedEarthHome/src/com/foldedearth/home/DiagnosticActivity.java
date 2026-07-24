@@ -1,48 +1,49 @@
 package com.foldedearth.home;
 
 import android.app.Activity;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.Display;
-import android.view.Gravity;
+import android.view.View;
 import android.widget.TextView;
 
 abstract class DiagnosticActivity extends Activity {
-    private TextView mDiagnosticText;
+    private View mGalleryRoot;
+    private TextView mDimensions;
 
-    protected abstract String getPanelName();
-
-    protected abstract int getPanelColor();
+    protected abstract int getPanelTitleResource();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_design_system_gallery);
 
-        mDiagnosticText = new TextView(this);
-        mDiagnosticText.setBackgroundColor(getPanelColor());
-        mDiagnosticText.setTextColor(Color.WHITE);
-        mDiagnosticText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32);
-        mDiagnosticText.setGravity(Gravity.CENTER);
-        mDiagnosticText.setPadding(24, 24, 24, 24);
+        mGalleryRoot = findViewById(R.id.fe_gallery_root);
+        mDimensions = findViewById(R.id.fe_gallery_dimensions);
 
-        mDiagnosticText.addOnLayoutChangeListener(
+        TextView title = findViewById(R.id.fe_gallery_title);
+        title.setText(getPanelTitleResource());
+
+        mGalleryRoot.addOnLayoutChangeListener(
                 (view, left, top, right, bottom,
-                        oldLeft, oldTop, oldRight, oldBottom) -> updateDiagnosticText());
+                        oldLeft, oldTop, oldRight, oldBottom) -> updateDimensions());
 
-        setContentView(mDiagnosticText);
+        mGalleryRoot.post(this::onGalleryReady);
+    }
+
+    protected void onGalleryReady() {
+        // Optional hook for each panel.
     }
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) {
-            updateDiagnosticText();
+            updateDimensions();
         }
     }
 
-    private void updateDiagnosticText() {
-        if (mDiagnosticText == null) {
+    private void updateDimensions() {
+        if (mGalleryRoot == null || mDimensions == null) {
             return;
         }
 
@@ -50,18 +51,14 @@ abstract class DiagnosticActivity extends Activity {
         int displayId = display == null ? -1 : display.getDisplayId();
         float density = getResources().getDisplayMetrics().density;
 
-        int widthPx = mDiagnosticText.getWidth();
-        int heightPx = mDiagnosticText.getHeight();
-        int widthDp = Math.round(widthPx / density);
-        int heightDp = Math.round(heightPx / density);
+        int widthDp = Math.round(mGalleryRoot.getWidth() / density);
+        int heightDp = Math.round(mGalleryRoot.getHeight() / density);
 
-        mDiagnosticText.setText(
-                getPanelName()
-                        + "\n\n"
-                        + widthPx + " × " + heightPx + " px"
-                        + "\n"
-                        + widthDp + " × " + heightDp + " dp"
-                        + "\n"
-                        + "Display " + displayId);
+        mDimensions.setText(
+                getString(
+                        R.string.fe_gallery_dimensions,
+                        widthDp,
+                        heightDp,
+                        displayId));
     }
 }

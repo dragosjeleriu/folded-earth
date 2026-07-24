@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reference canvas: standard AAOS emulator viewport -->
+    <dimen name="fe_reference_width">1408dp</dimen>
+    <dimen name="fe_reference_height">792dp</dimen>
+    <dimen name="fe_status_bar_height">60dp</dimen>
+    <dimen name="fe_navigation_bar_height">120dp</dimen>
+
+    <!-- Global geometry -->
+    <dimen name="fe_grid">8dp</dimen>
+    <dimen name="fe_screen_margin_horizontal">16dp</dimen>
+    <dimen name="fe_content_top_margin">1dp</dimen>
+    <dimen name="fe_content_bottom_margin">10dp</dimen>
+    <dimen name="fe_panel_gap">8dp</dimen>
+    <dimen name="fe_card_gap">8dp</dimen>
+    <dimen name="fe_card_radius">16dp</dimen>
+    <dimen name="fe_control_radius">12dp</dimen>
+    <dimen name="fe_fold_size">48dp</dimen>
+    <dimen name="fe_fold_depth">8dp</dimen>
+    <dimen name="fe_card_stroke_width">1dp</dimen>
+
+    <!-- Shared component geometry -->
+    <dimen name="fe_card_padding">16dp</dimen>
+    <dimen name="fe_focus_radius">18dp</dimen>
+    <dimen name="fe_focus_stroke_width">2dp</dimen>
+    <dimen name="fe_control_focus_radius">14dp</dimen>
+
+    <!-- Main panels measured from the 1408 x 792 reference -->
+    <dimen name="fe_home_content_height">602dp</dimen>
+    <dimen name="fe_map_panel_width">688dp</dimen>
+    <dimen name="fe_cards_panel_width">680dp</dimen>
+    <dimen name="fe_cards_top_height">306dp</dimen>
+    <dimen name="fe_cards_bottom_height">288dp</dimen>
+    <dimen name="fe_media_card_width">369dp</dimen>
+    <dimen name="fe_calls_card_width">303dp</dimen>
+    <dimen name="fe_destination_card_width">254dp</dimen>
+    <dimen name="fe_climate_card_width">230dp</dimen>
+    <dimen name="fe_range_card_width">180dp</dimen>
+
+    <!-- Map overlays -->
+    <dimen name="fe_maneuver_left">29dp</dimen>
+    <dimen name="fe_maneuver_top">38dp</dimen>
+    <dimen name="fe_maneuver_width">282dp</dimen>
+    <dimen name="fe_maneuver_height">161dp</dimen>
+    <dimen name="fe_trip_left">29dp</dimen>
+    <dimen name="fe_trip_top">226dp</dimen>
+    <dimen name="fe_trip_width">245dp</dimen>
+    <dimen name="fe_trip_height">167dp</dimen>
+    <dimen name="fe_compass_left">29dp</dimen>
+    <dimen name="fe_compass_top">485dp</dimen>
+    <dimen name="fe_compass_size">60dp</dimen>
+    <dimen name="fe_zoom_left">622dp</dimen>
+    <dimen name="fe_zoom_top">317dp</dimen>
+    <dimen name="fe_zoom_width">52dp</dimen>
+    <dimen name="fe_zoom_height">126dp</dimen>
+
+    <!-- Persistent dock -->
+    <dimen name="fe_dock_height">84dp</dimen>
+    <dimen name="fe_dock_top_margin">9dp</dimen>
+    <dimen name="fe_dock_bottom_margin">27dp</dimen>
+    <dimen name="fe_dock_icon_size">32dp</dimen>
+    <dimen name="fe_dock_selected_icon_container">52dp</dimen>
+    <dimen name="fe_dock_selected_fold_extension">40dp</dimen>
+
+    <!-- Touch and icon system -->
+    <dimen name="fe_touch_standard">64dp</dimen>
+    <dimen name="fe_touch_primary">72dp</dimen>
+    <dimen name="fe_icon_standard">32dp</dimen>
+    <dimen name="fe_icon_small">24dp</dimen>
+    <dimen name="fe_icon_large">48dp</dimen>
+    <dimen name="fe_icon_stroke">2dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="fe_type_display">48sp</dimen>
+    <dimen name="fe_type_h1">32sp</dimen>
+    <dimen name="fe_type_h2">24sp</dimen>
+    <dimen name="fe_type_body_large">20sp</dimen>
+    <dimen name="fe_type_body">16sp</dimen>
+    <dimen name="fe_type_label">14sp</dimen>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fe_gallery_map_title">Palette &amp; typography</string>
+    <string name="fe_gallery_cards_title">Surfaces &amp; states</string>
+    <string name="fe_gallery_dimensions">%1$d × %2$d dp · display %3$d</string>
+
+    <string name="fe_gallery_palette">Core palette</string>
+    <string name="fe_gallery_type">Type scale</string>
+    <string name="fe_gallery_display_sample">48 Display</string>
+    <string name="fe_gallery_h1_sample">32 Heading one</string>
+    <string name="fe_gallery_h2_sample">24 Heading two</string>
+    <string name="fe_gallery_body_sample">16 Body text for supporting information</string>
+    <string name="fe_gallery_label_sample">14 SECONDARY LABEL</string>
+
+    <string name="fe_gallery_components">Folded card surfaces</string>
+    <string name="fe_gallery_forest">Forest</string>
+    <string name="fe_gallery_paper">Paper</string>
+    <string name="fe_gallery_slate">Slate</string>
+    <string name="fe_gallery_terracotta">Terracotta</string>
+
+    <string name="fe_gallery_states">Control states</string>
+    <string name="fe_gallery_press">Press</string>
+    <string name="fe_gallery_primary">Primary</string>
+    <string name="fe_gallery_focused">Focused</string>
+    <string name="fe_gallery_disabled">Disabled</string>
+
+    <string name="fe_gallery_icons">32dp icon system inside 64dp targets</string>
+    <string name="fe_gallery_navigation">Navigation</string>
+    <string name="fe_gallery_media">Media</string>
+    <string name="fe_gallery_apps">Applications</string>
+    <string name="fe_gallery_calls">Calls</string>
+    <string name="fe_gallery_climate">Climate</string>
+
+    <string name="fe_gallery_unavailable_value">—</string>
+    <string name="fe_gallery_unavailable_label">Data unavailable · structure retained</string>
+</resources>

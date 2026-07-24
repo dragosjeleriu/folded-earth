@@ -1,15 +1,8 @@
 package com.foldedearth.home;
 
-import android.graphics.Color;
-
 public final class FoldedEarthMapActivity extends DiagnosticActivity {
     @Override
-    protected String getPanelName() {
-        return "FOLDED EARTH — MAP PANEL";
-    }
-
-    @Override
-    protected int getPanelColor() {
-        return Color.rgb(192, 0, 64);
+    protected int getPanelTitleResource() {
+        return R.string.fe_gallery_map_title;
     }
 }
