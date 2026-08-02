@@ -61,6 +61,12 @@
     </style>
 
     <style
+        name="TextAppearance.FoldedEarth.BodyLarge.OnPaper"
+        parent="TextAppearance.FoldedEarth.BodyLarge">
+        <item name="android:textColor">@color/fe_text_on_paper</item>
+    </style>
+
+    <style
         name="TextAppearance.FoldedEarth.Label.OnPaper"
         parent="TextAppearance.FoldedEarth.Label">
         <item name="android:textColor">@color/fe_text_secondary_on_paper</item>

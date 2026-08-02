@@ -64,7 +64,8 @@ public final class ManeuverCardLayout extends FrameLayout {
                 getResources().getDisplayMetrics().density);
         mRidgePaint.setStrokeCap(Paint.Cap.ROUND);
         mRidgePaint.setColor(
-                getContext().getColor(R.color.fe_card_stroke));
+                getContext().getColor(
+                        R.color.fe_maneuver_chamfer_ridge));
 
         mRidgeShadowPaint.setStyle(Paint.Style.FILL);
 
@@ -150,7 +151,8 @@ public final class ManeuverCardLayout extends FrameLayout {
         float normalY = deltaX / length;
 
         float depth =
-                getResources().getDimension(R.dimen.fe_fold_depth);
+                getResources().getDimension(
+                        R.dimen.fe_maneuver_chamfer_shadow_depth);
 
         float innerStartX = width + normalX * depth;
         float innerStartY =
@@ -175,9 +177,14 @@ public final class ManeuverCardLayout extends FrameLayout {
                         edgeMidY,
                         edgeMidX + normalX * depth,
                         edgeMidY + normalY * depth,
-                        getContext().getColor(
-                                R.color.fe_fold_side_shadow),
-                        Color.TRANSPARENT,
+                        new int[] {
+                            getContext().getColor(
+                                    R.color.fe_maneuver_chamfer_shadow),
+                            getContext().getColor(
+                                    R.color.fe_maneuver_chamfer_soft_shadow),
+                            Color.TRANSPARENT,
+                        },
+                        new float[] {0f, 0.4f, 1f},
                         Shader.TileMode.CLAMP));
     }
 

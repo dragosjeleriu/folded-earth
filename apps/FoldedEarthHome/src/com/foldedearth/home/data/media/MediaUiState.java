@@ -1,0 +1,63 @@
+package com.foldedearth.home.data.media;
+
+public final class MediaUiState {
+    private final boolean mAvailable;
+    private final boolean mPlaying;
+    private final int mArtworkResource;
+    private final String mTitle;
+    private final String mArtist;
+    private final String mElapsed;
+    private final String mDuration;
+    private final float mProgressFraction;
+
+    public MediaUiState(
+            boolean available,
+            boolean playing,
+            int artworkResource,
+            String title,
+            String artist,
+            String elapsed,
+            String duration,
+            float progressFraction) {
+        mAvailable = available;
+        mPlaying = playing;
+        mArtworkResource = artworkResource;
+        mTitle = title;
+        mArtist = artist;
+        mElapsed = elapsed;
+        mDuration = duration;
+        mProgressFraction = Math.max(0f, Math.min(1f, progressFraction));
+    }
+
+    public boolean isAvailable() {
+        return mAvailable;
+    }
+
+    public boolean isPlaying() {
+        return mPlaying;
+    }
+
+    public int getArtworkResource() {
+        return mArtworkResource;
+    }
+
+    public String getTitle() {
+        return mTitle;
+    }
+
+    public String getArtist() {
+        return mArtist;
+    }
+
+    public String getElapsed() {
+        return mElapsed;
+    }
+
+    public String getDuration() {
+        return mDuration;
+    }
+
+    public float getProgressFraction() {
+        return mProgressFraction;
+    }
+}

@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fe_cards_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="@dimen/fe_cards_panel_width"
+        android:layout_height="@dimen/fe_cards_top_height"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/fe_media_card"
+            android:layout_width="@dimen/fe_media_card_width"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_fe_card_terracotta"
+            android:focusable="false">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_title_left"
+                android:layout_marginTop="@dimen/fe_media_title_top"
+                android:text="@string/fe_nav_media"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+
+            <ImageView
+                android:id="@+id/fe_media_artwork"
+                android:layout_width="@dimen/fe_media_artwork_size"
+                android:layout_height="@dimen/fe_media_artwork_size"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_artwork_left"
+                android:layout_marginTop="@dimen/fe_media_artwork_top"
+                android:background="@drawable/bg_fe_album_art_clip"
+                android:clipToOutline="true"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:outlineProvider="background"
+                android:scaleType="centerCrop"
+                android:src="@drawable/forest_drive_album_art" />
+
+            <TextView
+                android:id="@+id/fe_media_title"
+                android:layout_width="190dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_metadata_left"
+                android:layout_marginTop="@dimen/fe_media_track_title_top"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/fe_media_title"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+
+            <TextView
+                android:id="@+id/fe_media_artist"
+                android:layout_width="190dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_metadata_left"
+                android:layout_marginTop="@dimen/fe_media_artist_top"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/fe_media_artist"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+            <TextView
+                android:id="@+id/fe_media_elapsed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_artwork_left"
+                android:layout_marginTop="@dimen/fe_media_timeline_top"
+                android:text="@string/fe_media_elapsed"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.Label" />
+
+            <FrameLayout
+                android:id="@+id/fe_media_progress_track"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fe_media_progress_height"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_progress_left"
+                android:layout_marginTop="@dimen/fe_media_progress_top"
+                android:layout_marginEnd="@dimen/fe_media_progress_right"
+                android:background="@drawable/bg_fe_media_progress_track"
+                android:importantForAccessibility="no">
+
+                <View
+                    android:id="@+id/fe_media_progress_value"
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_fe_media_progress_value" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/fe_media_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="@dimen/fe_media_timeline_top"
+                android:layout_marginEnd="@dimen/fe_media_artwork_left"
+                android:text="@string/fe_media_duration"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.Label" />
+
+            <ImageButton
+                android:id="@+id/fe_media_previous"
+                android:layout_width="@dimen/fe_touch_standard"
+                android:layout_height="@dimen/fe_touch_standard"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_previous_left"
+                android:layout_marginTop="@dimen/fe_media_controls_top"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/fe_previous_description"
+                android:focusable="true"
+                android:padding="16dp"
+                android:src="@drawable/ic_fe_previous" />
+
+            <ImageButton
+                android:id="@+id/fe_media_play_pause"
+                android:layout_width="@dimen/fe_touch_standard"
+                android:layout_height="@dimen/fe_touch_standard"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_play_left"
+                android:layout_marginTop="@dimen/fe_media_controls_top"
+                android:background="@drawable/bg_fe_media_play"
+                android:contentDescription="@string/fe_play_description"
+                android:elevation="4dp"
+                android:focusable="true"
+                android:padding="16dp"
+                android:src="@drawable/ic_fe_play" />
+
+            <ImageButton
+                android:id="@+id/fe_media_next"
+                android:layout_width="@dimen/fe_touch_standard"
+                android:layout_height="@dimen/fe_touch_standard"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_media_next_left"
+                android:layout_marginTop="@dimen/fe_media_controls_top"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/fe_next_description"
+                android:focusable="true"
+                android:padding="16dp"
+                android:src="@drawable/ic_fe_next" />
+
+            <ImageView
+                android:layout_width="@dimen/fe_media_fold_size"
+                android:layout_height="@dimen/fe_media_fold_size"
+                android:layout_gravity="end|top"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/fe_fold_corner_terracotta" />
+        </FrameLayout>
+
+        <Space
+            android:layout_width="@dimen/fe_card_gap"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/fe_calls_card"
+            android:layout_width="@dimen/fe_calls_card_width"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_fe_card_forest"
+            android:contentDescription="@string/fe_nav_calls">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_calls_title_left"
+                android:layout_marginTop="@dimen/fe_calls_title_top"
+                android:text="@string/fe_nav_calls"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+
+            <TextView
+                android:id="@+id/fe_contact_initials"
+                android:layout_width="@dimen/fe_contact_avatar_size"
+                android:layout_height="@dimen/fe_contact_avatar_size"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_contact_avatar_left"
+                android:layout_marginTop="@dimen/fe_contact_avatar_top"
+                android:background="@drawable/bg_fe_contact_avatar"
+                android:gravity="center"
+                android:text="@string/fe_contact_initials"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+
+            <TextView
+                android:id="@+id/fe_contact_name"
+                android:layout_width="166dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_contact_metadata_left"
+                android:layout_marginTop="@dimen/fe_contact_name_top"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/fe_contact_name"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+            <TextView
+                android:id="@+id/fe_contact_subtitle"
+                android:layout_width="166dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_contact_metadata_left"
+                android:layout_marginTop="@dimen/fe_contact_subtitle_top"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/fe_contact_type"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+
+            <FrameLayout
+                android:id="@+id/fe_call_button"
+                android:layout_width="@dimen/fe_call_control_width"
+                android:layout_height="@dimen/fe_call_control_height"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_call_control_left"
+                android:layout_marginTop="@dimen/fe_call_controls_top"
+                android:background="@drawable/bg_fe_call_accept"
+                android:clickable="true"
+                android:contentDescription="@string/fe_contact_name"
+                android:elevation="6dp"
+                android:focusable="true"
+                android:foreground="@drawable/fe_control_interactive_overlay">
+
+                <ImageView
+                    android:layout_width="@dimen/fe_icon_standard"
+                    android:layout_height="@dimen/fe_icon_standard"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_fe_phone" />
+
+                <ImageView
+                    android:layout_width="@dimen/fe_fold_size"
+                    android:layout_height="@dimen/fe_fold_size"
+                    android:layout_gravity="end|top"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/fe_fold_corner_forest" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/fe_hangup_button"
+                android:layout_width="@dimen/fe_call_control_width"
+                android:layout_height="@dimen/fe_call_control_height"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_hangup_control_left"
+                android:layout_marginTop="@dimen/fe_call_controls_top"
+                android:background="@drawable/bg_fe_call_end"
+                android:clickable="true"
+                android:contentDescription="@string/fe_contact_name"
+                android:elevation="6dp"
+                android:focusable="true"
+                android:foreground="@drawable/fe_control_interactive_overlay">
+
+                <ImageView
+                    android:layout_width="@dimen/fe_icon_standard"
+                    android:layout_height="@dimen/fe_icon_standard"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_fe_hangup" />
+
+                <ImageView
+                    android:layout_width="@dimen/fe_fold_size"
+                    android:layout_height="@dimen/fe_fold_size"
+                    android:layout_gravity="end|top"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/fe_fold_corner_terracotta" />
+            </FrameLayout>
+
+            <ImageView
+                android:layout_width="@dimen/fe_fold_size"
+                android:layout_height="@dimen/fe_fold_size"
+                android:layout_gravity="end|top"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/fe_fold_corner_forest" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <Space
+        android:layout_width="@dimen/fe_cards_panel_width"
+        android:layout_height="@dimen/fe_card_gap" />
+
+    <LinearLayout
+        android:layout_width="@dimen/fe_cards_panel_width"
+        android:layout_height="@dimen/fe_cards_bottom_height"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/fe_destination_card"
+            android:layout_width="@dimen/fe_destination_card_width"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_fe_card_paper"
+            android:contentDescription="@string/fe_favorite_destination">
+
+            <TextView
+                android:layout_width="214dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_destination_title_left"
+                android:layout_marginTop="@dimen/fe_destination_title_top"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/fe_favorite_destination"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge.OnPaper" />
+
+            <FrameLayout
+                android:layout_width="@dimen/fe_destination_icon_size"
+                android:layout_height="@dimen/fe_destination_icon_size"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_destination_icon_left"
+                android:layout_marginTop="@dimen/fe_destination_icon_top"
+                android:background="@drawable/bg_fe_destination_icon"
+                android:importantForAccessibility="no">
+
+                <ImageView
+                    android:layout_width="@dimen/fe_icon_large"
+                    android:layout_height="@dimen/fe_icon_large"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_fe_cabin" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/fe_destination_name"
+                android:layout_width="134dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_destination_metadata_left"
+                android:layout_marginTop="@dimen/fe_destination_name_top"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/fe_destination_name"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge.OnPaper" />
+
+            <TextView
+                android:id="@+id/fe_destination_summary"
+                android:layout_width="134dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_destination_metadata_left"
+                android:layout_marginTop="@dimen/fe_destination_summary_top"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/fe_destination_summary"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.Body.OnPaper" />
+
+            <FrameLayout
+                android:id="@+id/fe_destination_action"
+                android:layout_width="@dimen/fe_destination_action_width"
+                android:layout_height="@dimen/fe_destination_action_height"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_destination_action_left"
+                android:layout_marginTop="@dimen/fe_destination_action_top"
+                android:background="@drawable/bg_fe_destination_action"
+                android:clickable="true"
+                android:contentDescription="@string/fe_nav_navigate"
+                android:elevation="6dp"
+                android:focusable="true"
+                android:foreground="@drawable/fe_control_interactive_overlay">
+
+                <ImageView
+                    android:layout_width="@dimen/fe_icon_standard"
+                    android:layout_height="@dimen/fe_icon_standard"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="@dimen/fe_destination_action_icon_left"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_fe_navigation" />
+
+                <TextView
+                    android:id="@+id/fe_destination_action_label"
+                    android:layout_width="110dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="@dimen/fe_destination_action_label_left"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/fe_nav_navigate"
+                    android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+                <ImageView
+                    android:layout_width="@dimen/fe_fold_size"
+                    android:layout_height="@dimen/fe_fold_size"
+                    android:layout_gravity="end|top"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/fe_fold_corner_forest" />
+            </FrameLayout>
+
+            <ImageView
+                android:layout_width="@dimen/fe_fold_size"
+                android:layout_height="@dimen/fe_fold_size"
+                android:layout_gravity="end|top"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/fe_fold_corner_paper" />
+        </FrameLayout>
+
+        <Space
+            android:layout_width="@dimen/fe_card_gap"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/fe_climate_card"
+            android:layout_width="@dimen/fe_climate_card_width"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_fe_card_slate"
+            android:contentDescription="@string/fe_nav_climate">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_climate_title_left"
+                android:layout_marginTop="@dimen/fe_climate_title_top"
+                android:text="@string/fe_nav_climate"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+            <TextView
+                android:id="@+id/fe_climate_temperature_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_climate_temperature_left"
+                android:layout_marginTop="@dimen/fe_climate_temperature_top"
+                android:text="@string/fe_climate_temperature_value"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.Display" />
+
+            <TextView
+                android:id="@+id/fe_climate_temperature_unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_climate_unit_left"
+                android:layout_marginTop="@dimen/fe_climate_unit_top"
+                android:text="@string/fe_climate_temperature_unit"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+
+            <ImageView
+                android:layout_width="@dimen/fe_climate_seat_size"
+                android:layout_height="@dimen/fe_climate_seat_size"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_climate_seat_left"
+                android:layout_marginTop="@dimen/fe_climate_seat_top"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_fe_climate_seat" />
+
+            <FrameLayout
+                android:id="@+id/fe_climate_fan_action"
+                android:layout_width="@dimen/fe_climate_control_touch"
+                android:layout_height="@dimen/fe_climate_control_touch"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_climate_fan_left"
+                android:layout_marginTop="@dimen/fe_climate_controls_top"
+                android:clickable="true"
+                android:contentDescription="@string/fe_fan_level_description"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="@dimen/fe_climate_control_visual_width"
+                    android:layout_height="@dimen/fe_climate_control_visual_height"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fe_climate_control"
+                    android:duplicateParentState="true"
+                    android:foreground="@drawable/fe_control_interactive_overlay"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/fe_icon_small"
+                        android:layout_height="@dimen/fe_icon_small"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_fe_climate" />
+
+                    <TextView
+                        android:id="@+id/fe_climate_fan_level"
+                        android:layout_width="20dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="3"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/fe_climate_ac_action"
+                android:layout_width="@dimen/fe_climate_control_touch"
+                android:layout_height="@dimen/fe_climate_control_touch"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_climate_ac_left"
+                android:layout_marginTop="@dimen/fe_climate_controls_top"
+                android:clickable="true"
+                android:contentDescription="@string/fe_air_conditioning_on"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="@dimen/fe_climate_control_visual_width"
+                    android:layout_height="@dimen/fe_climate_control_visual_height"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fe_climate_control"
+                    android:duplicateParentState="true"
+                    android:foreground="@drawable/fe_control_interactive_overlay"
+                    android:gravity="center"
+                    android:text="@string/fe_climate_ac_label"
+                    android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/fe_climate_seat_action"
+                android:layout_width="@dimen/fe_climate_control_touch"
+                android:layout_height="@dimen/fe_climate_control_touch"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_climate_seat_control_left"
+                android:layout_marginTop="@dimen/fe_climate_controls_top"
+                android:clickable="true"
+                android:contentDescription="@string/fe_seat_heating_level_description"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:layout_width="@dimen/fe_climate_control_visual_width"
+                    android:layout_height="@dimen/fe_climate_control_visual_height"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fe_climate_control"
+                    android:duplicateParentState="true"
+                    android:foreground="@drawable/fe_control_interactive_overlay">
+
+                    <ImageView
+                        android:layout_width="@dimen/fe_icon_standard"
+                        android:layout_height="@dimen/fe_icon_standard"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_fe_heated_seat" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <ImageView
+                android:layout_width="@dimen/fe_fold_size"
+                android:layout_height="@dimen/fe_fold_size"
+                android:layout_gravity="end|top"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/fe_fold_corner_slate" />
+        </FrameLayout>
+
+        <Space
+            android:layout_width="@dimen/fe_card_gap"
+            android:layout_height="match_parent" />
+
+        <FrameLayout
+            android:id="@+id/fe_range_card"
+            android:layout_width="@dimen/fe_range_card_width"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_fe_card_forest"
+            android:contentDescription="@string/fe_range_title">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_range_title_left"
+                android:layout_marginTop="@dimen/fe_range_title_top"
+                android:text="@string/fe_range_title"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+            <FrameLayout
+                android:layout_width="@dimen/fe_range_gauge_size"
+                android:layout_height="@dimen/fe_range_gauge_size"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_range_gauge_left"
+                android:layout_marginTop="@dimen/fe_range_gauge_top">
+
+                <com.foldedearth.home.widget.RangeGaugeView
+                    android:id="@+id/fe_range_gauge"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/fe_range_percent_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/fe_range_percent_value"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Display" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/fe_range_percent_unit"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/fe_range_distance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginTop="@dimen/fe_range_distance_top"
+                android:gravity="center_horizontal"
+                android:text="@string/fe_range_distance"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|top"
+                android:layout_marginTop="@dimen/fe_range_label_top"
+                android:gravity="center_horizontal"
+                android:text="@string/fe_range_label"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.Label" />
+
+            <FrameLayout
+                android:id="@+id/fe_range_mode_action"
+                android:layout_width="@dimen/fe_range_mode_touch_width"
+                android:layout_height="@dimen/fe_touch_standard"
+                android:layout_gravity="start|top"
+                android:layout_marginStart="@dimen/fe_range_mode_touch_left"
+                android:layout_marginTop="@dimen/fe_range_mode_touch_top"
+                android:clickable="true"
+                android:contentDescription="@string/fe_drive_mode"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="@dimen/fe_range_mode_visual_width"
+                    android:layout_height="@dimen/fe_range_mode_visual_height"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_fe_range_mode"
+                    android:duplicateParentState="true"
+                    android:foreground="@drawable/fe_control_interactive_overlay"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/fe_icon_small"
+                        android:layout_height="@dimen/fe_icon_small"
+                        android:contentDescription="@null"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_fe_leaf" />
+
+                    <TextView
+                        android:id="@+id/fe_range_drive_mode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/fe_drive_mode"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <ImageView
+                android:layout_width="@dimen/fe_fold_size"
+                android:layout_height="@dimen/fe_fold_size"
+                android:layout_gravity="end|top"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/fe_fold_corner_forest" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -12,4 +12,14 @@
         <item name="android:windowLightNavigationBar">false</item>
         <item name="android:forceDarkAllowed">false</item>
     </style>
+
+    <!-- Lets the Scalable UI composition show through the gaps between cards. -->
+    <style
+        name="Theme.FoldedEarth.Cards"
+        parent="Theme.FoldedEarth">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
 </resources>

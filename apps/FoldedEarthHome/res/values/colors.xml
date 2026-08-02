@@ -14,6 +14,7 @@
     <color name="fe_terracotta_dark">#FF9E3525</color>
     <color name="fe_near_black">#FF0F1214</color>
     <color name="fe_disabled">#FF6B7280</color>
+    <color name="fe_range_gauge_track">#6656634D</color>
 
     <!-- Structural fold planes -->
     <color name="fe_terracotta_light">#FFE06A4E</color>
@@ -29,6 +30,9 @@
     <color name="fe_map_card_spot_shadow">#E6000000</color>
     <color name="fe_fold_side_shadow">#55000000</color>
     <color name="fe_fold_soft_shadow">#33000000</color>
+    <color name="fe_maneuver_chamfer_shadow">#26000000</color>
+    <color name="fe_maneuver_chamfer_soft_shadow">#10000000</color>
+    <color name="fe_maneuver_chamfer_ridge">#4456634D</color>
 
     <!-- Three-dimensional navigation marker -->
     <color name="fe_marker_left">#FFC4CD9F</color>
