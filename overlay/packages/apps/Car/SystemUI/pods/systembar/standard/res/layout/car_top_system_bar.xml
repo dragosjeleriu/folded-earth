@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.android.systemui.car.systembar.base.CarSystemBarView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:systemui="http://schemas.android.com/apk/res-auto"
+    android:id="@id/car_top_bar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fe_system_bar_background"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layoutDirection="ltr"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal"
+        android:paddingEnd="16dp">
+
+        <!-- Preserve the standard notification entry point. -->
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
+            android:id="@id/notifications"
+            android:layout_width="48dp"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/system_bar_notifications_label"
+            style="@style/HorizontalBarButton"
+            systemui:controller="com.android.systemui.car.notification.NotificationButtonController"
+            systemui:highlightWhenSelected="true"
+            systemui:icon="@drawable/car_ic_notification_dock"
+            systemui:longIntent="intent:#Intent;action=com.android.car.bugreport.action.BUG_REPORT;end"
+            systemui:systemBarDisableFlags="notificationIcons" />
+
+        <!-- These normally occupy no space until they have something to show. -->
+        <include
+            layout="@layout/promoted_notification_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <include
+            layout="@layout/share_to_app_privacy_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <include
+            layout="@layout/cast_to_other_device_privacy_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <include
+            layout="@layout/camera_privacy_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent" />
+
+        <include
+            layout="@layout/mic_privacy_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/system_bar_mic_privacy_chip" />
+
+        <!-- Demo vehicle charge; made live later in Phase 8. -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:contentDescription="@string/fe_status_vehicle_charge_description">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_fe_status_leaf" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:text="@string/fe_status_vehicle_charge"
+                android:textColor="@color/fe_system_bar_accent"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Real cellular state from CarSystemUI. -->
+        <com.android.systemui.car.statusicon.base.StatusIconView
+            android:layout_width="36dp"
+            android:layout_height="match_parent"
+            android:padding="6dp"
+            android:tint="@color/fe_system_bar_foreground"
+            systemui:controller="com.android.systemui.car.statusicon.mobile.MobileSignalStatusIconController"
+            systemui:systemBarDisable2Flags="systemIcons" />
+
+        <!-- Real Wi-Fi state from CarSystemUI. -->
+        <com.android.systemui.car.statusicon.base.StatusIconView
+            android:layout_width="36dp"
+            android:layout_height="match_parent"
+            android:padding="6dp"
+            android:tint="@color/fe_system_bar_foreground"
+            systemui:controller="com.android.systemui.car.statusicon.wifi.WifiSignalStatusIconController"
+            systemui:systemBarDisable2Flags="systemIcons" />
+
+        <!-- Real Bluetooth state from CarSystemUI. -->
+        <com.android.systemui.car.statusicon.base.StatusIconView
+            android:layout_width="36dp"
+            android:layout_height="match_parent"
+            android:padding="6dp"
+            android:tint="@color/fe_system_bar_foreground"
+            systemui:controller="com.android.systemui.car.statusicon.bluetooth.BluetoothStatusIconController"
+            systemui:systemBarDisable2Flags="systemIcons" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="16dp"
+            android:background="@color/fe_system_bar_divider" />
+
+        <!-- Real system time. -->
+        <FrameLayout
+            android:id="@id/clock_container"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:minWidth="92dp">
+
+            <com.android.systemui.statusbar.policy.Clock
+                android:id="@id/clock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:textColor="@color/fe_system_bar_foreground"
+                android:textSize="20sp"
+                systemui:amPmStyle="gone" />
+        </FrameLayout>
+
+        <!-- Demo weather; made live only if we later choose a data provider. -->
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="@string/fe_status_weather_description"
+            android:src="@drawable/ic_fe_status_sun" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:text="@string/fe_status_temperature"
+            android:textColor="@color/fe_system_bar_foreground"
+            android:textSize="20sp" />
+
+    </LinearLayout>
+</com.android.systemui.car.systembar.base.CarSystemBarView>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fe_system_bar_background">#F20F1214</color>
+    <color name="fe_system_bar_foreground">#FFF7F3EA</color>
+    <color name="fe_system_bar_secondary">#FFD6D0C4</color>
+    <color name="fe_system_bar_accent">#FF8EA368</color>
+    <color name="fe_system_bar_divider">#4DE7E2D6</color>
+    <!-- Bottom dock -->
+    <color name="fe_text_on_dark">@color/fe_system_bar_foreground</color>
+    <color name="fe_dock_surface">#E6151C1A</color>
+    <color name="fe_dock_selected">#FF3A4639</color>
+    <color name="fe_dock_fold">#FF56634D</color>
+    <color name="fe_dock_fold_under">#FF172019</color>
+    <color name="fe_dock_stroke">#334F6057</color>
+    <color name="fe_dock_pressed">#33000000</color>
+    <color name="fe_dock_disabled">#FF6B7280</color>
+</resources>

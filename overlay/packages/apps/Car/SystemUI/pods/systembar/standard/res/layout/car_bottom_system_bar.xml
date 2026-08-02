@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.android.systemui.car.systembar.base.CarSystemBarView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:systemui="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fe_system_bar_background"
+    android:clipChildren="false"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@id/nav_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="84dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="9dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_fe_dock"
+        android:clipChildren="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
+            android:id="@id/home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fe_dock_item"
+            android:clickable="true"
+            android:contentDescription="@string/fe_dock_navigate"
+            android:focusable="true"
+            android:foreground="@drawable/bg_fe_dock_focus"
+            android:gravity="center"
+            android:minHeight="72dp"
+            android:minWidth="64dp"
+            android:orientation="horizontal"
+            systemui:controller="com.android.systemui.car.systembar.home.HomeButtonController"
+            systemui:highlightWhenSelected="true"
+            systemui:intent="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x14000000;end"
+            systemui:panelNames="-app_panel;map_panel;cards_panel"
+            systemui:systemBarDisableFlags="home">
+
+            <FrameLayout
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_fe_dock_icon"
+                android:duplicateParentState="true">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_fe_navigation"
+                    android:tint="@color/fe_dock_navigation_icon_tint" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:text="@string/fe_dock_navigate"
+                android:textColor="@color/fe_system_bar_foreground"
+                android:textSize="20sp" />
+        </com.android.systemui.car.systembar.base.CarSystemBarButton>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="56dp"
+            android:background="@color/fe_dock_stroke" />
+
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
+            android:id="@+id/fe_dock_media"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fe_dock_item"
+            android:clickable="true"
+            android:contentDescription="@string/fe_dock_media"
+            android:focusable="true"
+            android:foreground="@drawable/bg_fe_dock_focus"
+            android:gravity="center"
+            android:minHeight="72dp"
+            android:minWidth="64dp"
+            android:orientation="horizontal"
+            systemui:categories="android.intent.category.APP_MUSIC"
+            systemui:highlightWhenSelected="true"
+            systemui:intent="intent:#Intent;action=android.car.intent.action.MEDIA_TEMPLATE;launchFlags=0x10000000;end"
+            systemui:packages="com.android.car.media"
+            systemui:systemBarDisableFlags="home">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_fe_music"
+                android:tint="@color/fe_dock_icon_tint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:text="@string/fe_dock_media"
+                android:textColor="@color/fe_system_bar_foreground"
+                android:textSize="20sp" />
+        </com.android.systemui.car.systembar.base.CarSystemBarButton>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="56dp"
+            android:background="@color/fe_dock_stroke" />
+
+        <com.android.systemui.car.systembar.appgrid.AppGridButton
+            android:id="@id/grid_nav"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fe_dock_item"
+            android:clickable="true"
+            android:contentDescription="@string/fe_dock_apps"
+            android:focusable="true"
+            android:foreground="@drawable/bg_fe_dock_focus"
+            android:gravity="center"
+            android:minHeight="72dp"
+            android:minWidth="64dp"
+            android:orientation="horizontal"
+            systemui:componentNames="@string/config_appGridComponentName"
+            systemui:highlightWhenSelected="true"
+            systemui:intent="@string/system_bar_app_drawer_intent"
+            systemui:systemBarDisableFlags="home">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_fe_apps"
+                android:tint="@color/fe_dock_icon_tint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:text="@string/fe_dock_apps"
+                android:textColor="@color/fe_system_bar_foreground"
+                android:textSize="20sp" />
+        </com.android.systemui.car.systembar.appgrid.AppGridButton>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="56dp"
+            android:background="@color/fe_dock_stroke" />
+
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
+            android:id="@+id/fe_dock_calls"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fe_dock_item"
+            android:clickable="true"
+            android:contentDescription="@string/fe_dock_calls"
+            android:focusable="true"
+            android:foreground="@drawable/bg_fe_dock_focus"
+            android:gravity="center"
+            android:minHeight="72dp"
+            android:minWidth="64dp"
+            android:orientation="horizontal"
+            systemui:highlightWhenSelected="true"
+            systemui:intent="intent:#Intent;component=com.android.car.dialer/.ui.TelecomActivity;launchFlags=0x24000000;end"
+            systemui:packages="com.android.car.dialer"
+            systemui:systemBarDisableFlags="home">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_fe_phone"
+                android:tint="@color/fe_dock_icon_tint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:text="@string/fe_dock_calls"
+                android:textColor="@color/fe_system_bar_foreground"
+                android:textSize="20sp" />
+        </com.android.systemui.car.systembar.base.CarSystemBarButton>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="56dp"
+            android:background="@color/fe_dock_stroke" />
+
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
+            android:id="@+id/fe_dock_climate"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fe_dock_toggle_item"
+            android:clickable="true"
+            android:contentDescription="@string/fe_dock_climate"
+            android:focusable="true"
+            android:foreground="@drawable/bg_fe_dock_focus"
+            android:gravity="center"
+            android:minHeight="72dp"
+            android:minWidth="64dp"
+            android:orientation="horizontal"
+            systemui:controller="com.android.systemui.car.hvac.HvacButtonController"
+            systemui:systemBarDisableFlags="home">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:duplicateParentState="true"
+                android:src="@drawable/ic_fe_climate"
+                android:tint="@color/fe_dock_icon_tint" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:text="@string/fe_dock_climate"
+                android:textColor="@color/fe_system_bar_foreground"
+                android:textSize="20sp" />
+        </com.android.systemui.car.systembar.base.CarSystemBarButton>
+
+    </LinearLayout>
+
+    <!-- Retain the controller's expected keyguard/occlusion containers. -->
+    <LinearLayout
+        android:id="@id/lock_screen_nav_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@id/occlusion_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
+            android:id="@id/home"
+            style="@style/SystemBarButton"
+            android:contentDescription="@string/system_bar_home_label"
+            systemui:controller="com.android.systemui.car.systembar.home.HomeButtonController"
+            systemui:icon="@drawable/car_ic_home"
+            systemui:intent="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x14000000;end"
+            systemui:systemBarDisableFlags="home" />
+    </LinearLayout>
+
+</com.android.systemui.car.systembar.base.CarSystemBarView>

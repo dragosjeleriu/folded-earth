@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deterministic values until Phase 8 supplies real vehicle/weather data. -->
+    <string
+        name="fe_status_vehicle_charge"
+        formatted="false"
+        translatable="false">78%</string>
+
+    <string
+        name="fe_status_temperature"
+        translatable="false">22°C</string>
+
+    <string name="fe_status_vehicle_charge_description">
+        Estimated vehicle battery charge
+    </string>
+
+    <string name="fe_status_weather_description">
+        Outside temperature
+    </string>
+    <string name="fe_dock_navigate">Navigate</string>
+    <string name="fe_dock_media">Media</string>
+    <string name="fe_dock_apps">Apps</string>
+    <string name="fe_dock_calls">Calls</string>
+    <string name="fe_dock_climate">Climate</string>
+</resources>

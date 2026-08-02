@@ -9,6 +9,14 @@
 PRODUCT_COPY_FILES += \
     vendor/foldedearth/emulator/config.ini.folded_earth_md:config.ini
 
+# Full CarSystemUI bar layouts reference private target resources and custom
+# SystemUI attributes, so compile them directly into their owning resource module.
+PRODUCT_PACKAGE_OVERLAYS += \
+    vendor/foldedearth/overlay
+
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
+    vendor/foldedearth/overlay/packages/apps/Car/SystemUI/pods/systembar/standard/res
+
 # Retain the complete stock AAOS multi-display product.
 $(call inherit-product, device/generic/car/sdk_car_md_x86_64.mk)
 
