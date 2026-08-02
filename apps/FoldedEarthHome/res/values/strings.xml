@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Folded Earth uses metric units throughout. -->
+    <string name="fe_nav_navigate">Navigate</string>
+    <string name="fe_nav_media">Media</string>
+    <string name="fe_nav_apps">Apps</string>
+    <string name="fe_nav_calls">Calls</string>
+    <string name="fe_nav_climate">Climate</string>
+    <string name="fe_turn_distance">1.2 km</string>
+    <string name="fe_turn_instruction">Turn right</string>
+    <string name="fe_turn_road">Pine Ridge Rd</string>
+    <string name="fe_destination_name">Bluewater Cabin</string>
+    <string name="fe_destination_summary">23 min · 18 km</string>
+    <string name="fe_arrival_time">3:53 PM</string>
+    <string name="fe_arrival_label">arrival</string>
+    <string name="fe_media_title">Forest Drive</string>
+    <string name="fe_media_artist">The Summit</string>
+    <string name="fe_media_elapsed">1:28</string>
+    <string name="fe_media_duration">3:45</string>
+    <string name="fe_contact_name">Jordan Smith</string>
+    <string name="fe_contact_type">Mobile</string>
+    <string name="fe_favorite_destination">Favorite Destination</string>
+    <string name="fe_climate_temperature">22°C</string>
+    <string name="fe_range_percent" formatted="false">78%</string>
+    <string name="fe_range_distance">236 km</string>
+    <string name="fe_range_label">est. range</string>
+    <string name="fe_drive_mode">Eco</string>
+    <string name="fe_turn_distance_value">1.2</string>
+    <string name="fe_turn_distance_unit">km</string>
+
+    <string name="fe_maneuver_content_description">
+        %1$s %2$s. %3$s. %4$s
+    </string>
+
+    <string name="fe_trip_content_description">
+        Destination: %1$s. %2$s. Arrival at %3$s
+    </string>
+    <string name="fe_compass_north">N</string>
+    <string name="fe_reset_map_description">Reset map view</string>
+    <string name="fe_zoom_in_symbol">+</string>
+    <string name="fe_zoom_out_symbol">−</string>
+    <string name="fe_zoom_in_description">Zoom in</string>
+    <string name="fe_zoom_out_description">Zoom out</string>
+    <string name="fe_zoom_level_announcement">Map zoom %1$d%%</string>
+    <string name="fe_map_reset_announcement">Map view reset</string>
+</resources>

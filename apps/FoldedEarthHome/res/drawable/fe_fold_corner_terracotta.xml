@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#FFE06A4E" android:pathData="M0,0 L48,0 L48,48 Z" />
-    <path android:fillColor="#667A241B" android:pathData="M0,0 L48,48 L18,18 Z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
+    <!-- Right-side fade toward the panel edge. -->
+    <path android:pathData="M43.54,8.88 L49.29,12.71 L48,44 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="43" android:startY="20" android:endX="48" android:endY="20" android:type="linear">
+                <item android:offset="0" android:color="@color/fe_fold_soft_shadow"/>
+                <item android:offset="1" android:color="@android:color/transparent"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Diagonal shadow fading into the panel. -->
+    <path android:pathData="M3.3,-0.5 L11.3,0.5 L50.3,46.5 L49.3,51.75 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="27.3" android:startY="17.75" android:endX="22.55" android:endY="21.75" android:type="linear">
+                <item android:offset="0" android:color="@color/fe_fold_side_shadow"/>
+                <item android:offset="0.2" android:color="@color/fe_fold_soft_shadow"/>
+                <item android:offset="0.699" android:color="@android:color/transparent"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inset tip at (6,6); lower-right vertex on x=48. -->
+    <path android:fillColor="@color/fe_terracotta_light" android:pathData="M11,0 L43.58,8.79 L48,44 Z"/>
+    <path android:fillColor="@android:color/transparent" android:pathData="M10.83,0.09 L47.93,43.78" android:strokeColor="@color/fe_fold_edge_highlight" android:strokeLineCap="round" android:strokeWidth="0.75"/>
+    <path android:fillColor="@android:color/transparent" android:pathData="M43.54,9.05 L48,44" android:strokeColor="@color/fe_card_stroke" android:strokeLineCap="round" android:strokeWidth="0.75"/>
 </vector>

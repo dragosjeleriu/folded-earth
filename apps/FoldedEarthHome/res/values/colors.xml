@@ -15,6 +15,28 @@
     <color name="fe_near_black">#FF0F1214</color>
     <color name="fe_disabled">#FF6B7280</color>
 
+    <!-- Structural fold planes -->
+    <color name="fe_terracotta_light">#FFE06A4E</color>
+    <color name="fe_fold_edge_highlight">#55FFFFFF</color>
+    <color name="fe_fold_forest_face">#FF172019</color>
+    <color name="fe_fold_cast_shadow">#80000000</color>
+    <color name="fe_fold_forest_under">#B3303A31</color>
+    <color name="fe_fold_paper_under">#887A776E</color>
+    <color name="fe_fold_slate_under">#B3202B3B</color>
+    <color name="fe_fold_terracotta_under">#B37A241B</color>
+
+    <color name="fe_map_card_ambient_shadow">#99000000</color>
+    <color name="fe_map_card_spot_shadow">#E6000000</color>
+    <color name="fe_fold_side_shadow">#55000000</color>
+    <color name="fe_fold_soft_shadow">#33000000</color>
+
+    <!-- Three-dimensional navigation marker -->
+    <color name="fe_marker_left">#FFC4CD9F</color>
+    <color name="fe_marker_right">#FF91A16B</color>
+    <color name="fe_marker_under">#FF263229</color>
+    <color name="fe_marker_shadow">#80000000</color>
+    <color name="fe_marker_outline">#B3F7F2E7</color>
+
     <!-- Semantic colors -->
     <color name="fe_surface">@color/fe_near_black</color>
     <color name="fe_surface_raised">#FF151C1A</color>

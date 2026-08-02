@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <solid android:color="@color/fe_paper_highlight" />
+    <stroke
+        android:width="@dimen/fe_card_stroke_width"
+        android:color="@color/fe_ink" />
+</shape>

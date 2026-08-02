@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fe_map_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_fe_map_panel_clip"
+    android:clipChildren="true"
+    android:clipToOutline="true">
+
+    <FrameLayout
+        android:id="@+id/fe_map_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/fe_map_background"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/folded_earth_map_panel" />
+
+        <ImageView
+            android:id="@+id/fe_route"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/fe_route_overlay" />
+
+        <FrameLayout
+            android:id="@+id/fe_route_destination"
+            android:layout_width="@dimen/fe_route_destination_size"
+            android:layout_height="@dimen/fe_route_destination_size"
+            android:layout_gravity="start|top"
+            android:layout_marginStart="@dimen/fe_route_destination_left"
+            android:layout_marginTop="@dimen/fe_route_destination_top"
+            android:background="@drawable/bg_fe_route_destination"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no">
+
+            <ImageView
+                android:layout_width="@dimen/fe_icon_small"
+                android:layout_height="@dimen/fe_icon_small"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_fe_flag"
+                android:tint="@color/fe_ink" />
+
+        </FrameLayout>
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/fe_vehicle_marker"
+        android:layout_width="@dimen/fe_vehicle_size"
+        android:layout_height="@dimen/fe_vehicle_size"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="@dimen/fe_vehicle_left"
+        android:layout_marginTop="@dimen/fe_vehicle_top"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_fe_vehicle_marker" />
+    
+    <com.foldedearth.home.widget.ManeuverCardLayout
+        android:id="@+id/fe_maneuver_card"
+        android:layout_width="@dimen/fe_maneuver_width"
+        android:layout_height="@dimen/fe_maneuver_height"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="@dimen/fe_maneuver_left"
+        android:layout_marginTop="@dimen/fe_maneuver_top"
+        android:elevation="@dimen/fe_map_card_elevation"
+        android:importantForAccessibility="yes"
+        android:outlineAmbientShadowColor="@color/fe_map_card_ambient_shadow"
+        android:outlineSpotShadowColor="@color/fe_map_card_spot_shadow">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/fe_card_padding"
+            android:paddingEnd="@dimen/fe_card_padding">
+
+            <FrameLayout
+                android:layout_width="@dimen/fe_touch_primary"
+                android:layout_height="@dimen/fe_touch_primary">
+
+                <ImageView
+                    android:layout_width="@dimen/fe_icon_large"
+                    android:layout_height="@dimen/fe_icon_large"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_fe_turn_right" />
+
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/fe_card_padding"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/fe_turn_distance_value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Display" />
+
+                    <TextView
+                        android:id="@+id/fe_turn_distance_unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/fe_grid"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/fe_turn_instruction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/fe_grid"
+                    android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+                <TextView
+                    android:id="@+id/fe_turn_road"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="@dimen/fe_maneuver_fold_width"
+            android:layout_height="match_parent"
+            android:layout_gravity="top|end"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/fe_fold_edge_maneuver_forest" />
+
+    </com.foldedearth.home.widget.ManeuverCardLayout>
+
+    <FrameLayout
+        android:id="@+id/fe_trip_card"
+        android:layout_width="@dimen/fe_trip_width"
+        android:layout_height="@dimen/fe_trip_height"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="@dimen/fe_trip_left"
+        android:layout_marginTop="@dimen/fe_trip_top"
+        android:background="@drawable/bg_fe_map_info_card"
+        android:elevation="@dimen/fe_map_card_elevation"
+        android:outlineAmbientShadowColor="@color/fe_map_card_ambient_shadow"
+        android:outlineProvider="background"
+        android:outlineSpotShadowColor="@color/fe_map_card_spot_shadow"
+        android:importantForAccessibility="yes"
+        android:clipToOutline="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="noHideDescendants"
+            android:orientation="vertical"
+            android:padding="@dimen/fe_card_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/fe_icon_standard"
+                    android:layout_height="@dimen/fe_icon_standard"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_fe_location" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/fe_grid"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/fe_destination_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+                    <TextView
+                        android:id="@+id/fe_destination_summary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/fe_moss"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fe_card_stroke_width"
+                android:layout_marginTop="@dimen/fe_trip_section_gap"
+                android:layout_marginBottom="@dimen/fe_grid"
+                android:background="@color/fe_divider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/fe_icon_standard"
+                    android:layout_height="@dimen/fe_icon_standard"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_fe_flag" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/fe_grid"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/fe_arrival_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
+
+                    <TextView
+                        android:id="@+id/fe_arrival_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Label" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/fe_compass_control"
+        android:layout_width="@dimen/fe_touch_standard"
+        android:layout_height="@dimen/fe_touch_standard"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="@dimen/fe_compass_touch_left"
+        android:layout_marginTop="@dimen/fe_compass_touch_top"
+        android:background="@android:color/transparent"
+        android:clickable="true"
+        android:contentDescription="@string/fe_reset_map_description"
+        android:defaultFocusHighlightEnabled="false"
+        android:focusable="true">
+
+        <FrameLayout
+            android:layout_width="@dimen/fe_compass_size"
+            android:layout_height="@dimen/fe_compass_size"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_fe_compass_control"
+            android:duplicateParentState="true"
+            android:foreground="@drawable/fe_compass_interactive_overlay"
+            android:importantForAccessibility="noHideDescendants">
+
+            <ImageView
+                android:layout_width="@dimen/fe_icon_small"
+                android:layout_height="@dimen/fe_icon_small"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="@dimen/fe_grid"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_fe_navigation" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="@dimen/fe_grid"
+                android:text="@string/fe_compass_north"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+
+        </FrameLayout>
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/fe_zoom_control"
+        android:layout_width="@dimen/fe_touch_standard"
+        android:layout_height="@dimen/fe_zoom_touch_height"
+        android:layout_gravity="start|top"
+        android:layout_marginStart="@dimen/fe_zoom_touch_left"
+        android:layout_marginTop="@dimen/fe_zoom_touch_top"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/fe_zoom_in"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fe_touch_standard"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:contentDescription="@string/fe_zoom_in_description"
+            android:defaultFocusHighlightEnabled="false"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="@dimen/fe_zoom_width"
+                android:layout_height="@dimen/fe_zoom_button_visual_height"
+                android:layout_gravity="center_horizontal|bottom"
+                android:background="@drawable/bg_fe_zoom_top"
+                android:duplicateParentState="true"
+                android:foreground="@drawable/fe_control_interactive_overlay"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="@string/fe_zoom_in_symbol"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.H2"
+                android:textColor="@color/fe_control_text" />
+
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/fe_zoom_out"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fe_touch_standard"
+            android:background="@android:color/transparent"
+            android:clickable="true"
+            android:contentDescription="@string/fe_zoom_out_description"
+            android:defaultFocusHighlightEnabled="false"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="@dimen/fe_zoom_width"
+                android:layout_height="@dimen/fe_zoom_button_visual_height"
+                android:layout_gravity="center_horizontal|top"
+                android:background="@drawable/bg_fe_zoom_bottom"
+                android:duplicateParentState="true"
+                android:foreground="@drawable/fe_control_interactive_overlay"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:text="@string/fe_zoom_out_symbol"
+                android:textAppearance="@style/TextAppearance.FoldedEarth.H2"
+                android:textColor="@color/fe_control_text" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+</FrameLayout>
