@@ -19,8 +19,17 @@ public final class UnavailableClimateRepository implements ClimateRepository {
                 "",
                 0,
                 false,
+                false,
                 0);
     }
+
+    @Override
+    public void start(Listener listener) {
+        listener.onClimateStateChanged(getState());
+    }
+
+    @Override
+    public void stop() {}
 
     @Override
     public void cycleFanLevel() {}

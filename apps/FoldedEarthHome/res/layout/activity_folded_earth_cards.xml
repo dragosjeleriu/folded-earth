@@ -18,7 +18,9 @@
             android:layout_width="@dimen/fe_media_card_width"
             android:layout_height="match_parent"
             android:background="@drawable/bg_fe_card_terracotta"
-            android:focusable="false">
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/fe_card_interactive_overlay">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -164,7 +166,10 @@
             android:layout_width="@dimen/fe_calls_card_width"
             android:layout_height="match_parent"
             android:background="@drawable/bg_fe_card_forest"
-            android:contentDescription="@string/fe_nav_calls">
+            android:contentDescription="@string/fe_nav_calls"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/fe_card_interactive_overlay">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -412,7 +417,10 @@
             android:layout_width="@dimen/fe_climate_card_width"
             android:layout_height="match_parent"
             android:background="@drawable/bg_fe_card_slate"
-            android:contentDescription="@string/fe_nav_climate">
+            android:clickable="true"
+            android:contentDescription="@string/fe_nav_climate"
+            android:focusable="true"
+            android:foreground="@drawable/fe_card_interactive_overlay">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -423,25 +431,32 @@
                 android:text="@string/fe_nav_climate"
                 android:textAppearance="@style/TextAppearance.FoldedEarth.BodyLarge" />
 
-            <TextView
-                android:id="@+id/fe_climate_temperature_value"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|top"
                 android:layout_marginStart="@dimen/fe_climate_temperature_left"
                 android:layout_marginTop="@dimen/fe_climate_temperature_top"
-                android:text="@string/fe_climate_temperature_value"
-                android:textAppearance="@style/TextAppearance.FoldedEarth.Display" />
+                android:baselineAligned="false"
+                android:gravity="top"
+                android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/fe_climate_temperature_unit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="start|top"
-                android:layout_marginStart="@dimen/fe_climate_unit_left"
-                android:layout_marginTop="@dimen/fe_climate_unit_top"
-                android:text="@string/fe_climate_temperature_unit"
-                android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+                <TextView
+                    android:id="@+id/fe_climate_temperature_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/fe_climate_temperature_value"
+                    android:textAppearance="@style/TextAppearance.FoldedEarth.Display" />
+
+                <TextView
+                    android:id="@+id/fe_climate_temperature_unit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/fe_climate_temperature_unit"
+                    android:textAppearance="@style/TextAppearance.FoldedEarth.H2" />
+            </LinearLayout>
 
             <ImageView
                 android:layout_width="@dimen/fe_climate_seat_size"
@@ -483,7 +498,10 @@
 
                     <TextView
                         android:id="@+id/fe_climate_fan_level"
-                        android:layout_width="20dp"
+                        android:layout_width="wrap_content"
+                        android:layout_marginStart="2dp"
+                        android:maxLines="1"
+                        android:minWidth="20dp"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="3"
@@ -525,22 +543,31 @@
                 android:contentDescription="@string/fe_seat_heating_level_description"
                 android:focusable="true">
 
-                <FrameLayout
+                <LinearLayout
                     android:layout_width="@dimen/fe_climate_control_visual_width"
                     android:layout_height="@dimen/fe_climate_control_visual_height"
                     android:layout_gravity="center"
                     android:background="@drawable/bg_fe_climate_control"
                     android:duplicateParentState="true"
-                    android:foreground="@drawable/fe_control_interactive_overlay">
+                    android:foreground="@drawable/fe_control_interactive_overlay"
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
                     <ImageView
                         android:layout_width="@dimen/fe_icon_standard"
                         android:layout_height="@dimen/fe_icon_standard"
-                        android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_fe_heated_seat" />
-                </FrameLayout>
+
+                    <TextView
+                        android:id="@+id/fe_climate_seat_level"
+                        android:layout_width="16dp"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
+                </LinearLayout>
             </FrameLayout>
 
             <ImageView
@@ -575,8 +602,7 @@
             <FrameLayout
                 android:layout_width="@dimen/fe_range_gauge_size"
                 android:layout_height="@dimen/fe_range_gauge_size"
-                android:layout_gravity="start|top"
-                android:layout_marginStart="@dimen/fe_range_gauge_left"
+                android:layout_gravity="top|center_horizontal"
                 android:layout_marginTop="@dimen/fe_range_gauge_top">
 
                 <com.foldedearth.home.widget.RangeGaugeView
@@ -597,7 +623,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/fe_range_percent_value"
-                        android:textAppearance="@style/TextAppearance.FoldedEarth.Display" />
+                        android:textAppearance="@style/TextAppearance.FoldedEarth.Display"
+                        android:textSize="@dimen/fe_type_range_percent" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -626,44 +653,6 @@
                 android:gravity="center_horizontal"
                 android:text="@string/fe_range_label"
                 android:textAppearance="@style/TextAppearance.FoldedEarth.Label" />
-
-            <FrameLayout
-                android:id="@+id/fe_range_mode_action"
-                android:layout_width="@dimen/fe_range_mode_touch_width"
-                android:layout_height="@dimen/fe_touch_standard"
-                android:layout_gravity="start|top"
-                android:layout_marginStart="@dimen/fe_range_mode_touch_left"
-                android:layout_marginTop="@dimen/fe_range_mode_touch_top"
-                android:clickable="true"
-                android:contentDescription="@string/fe_drive_mode"
-                android:focusable="true">
-
-                <LinearLayout
-                    android:layout_width="@dimen/fe_range_mode_visual_width"
-                    android:layout_height="@dimen/fe_range_mode_visual_height"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_fe_range_mode"
-                    android:duplicateParentState="true"
-                    android:foreground="@drawable/fe_control_interactive_overlay"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="@dimen/fe_icon_small"
-                        android:layout_height="@dimen/fe_icon_small"
-                        android:contentDescription="@null"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_fe_leaf" />
-
-                    <TextView
-                        android:id="@+id/fe_range_drive_mode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/fe_drive_mode"
-                        android:textAppearance="@style/TextAppearance.FoldedEarth.Body" />
-                </LinearLayout>
-            </FrameLayout>
 
             <ImageView
                 android:layout_width="@dimen/fe_fold_size"

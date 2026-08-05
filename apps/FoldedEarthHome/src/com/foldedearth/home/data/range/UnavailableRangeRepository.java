@@ -12,6 +12,14 @@ public final class UnavailableRangeRepository implements RangeRepository {
     }
 
     @Override
+    public void start(Listener listener) {
+        listener.onRangeStateChanged(getState());
+    }
+
+    @Override
+    public void stop() {}
+
+    @Override
     public RangeUiState getState() {
         return new RangeUiState(
                 false,

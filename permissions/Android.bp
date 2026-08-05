@@ -1,0 +1,19 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+prebuilt_etc {
+    name: "allowed_privapp_com.foldedearth.home",
+    product_specific: true,
+    sub_dir: "permissions",
+    src: "privapp-permissions-foldedearth.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "allowed_default_com.foldedearth.home",
+    product_specific: true,
+    sub_dir: "default-permissions",
+    src: "default-permissions-foldedearth.xml",
+    filename_from_src: true,
+}

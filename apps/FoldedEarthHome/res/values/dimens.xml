@@ -90,9 +90,9 @@
     <dimen name="fe_climate_temperature_top">78dp</dimen>
     <dimen name="fe_climate_unit_left">80dp</dimen>
     <dimen name="fe_climate_unit_top">94dp</dimen>
-    <dimen name="fe_climate_seat_left">106dp</dimen>
+    <dimen name="fe_climate_seat_left">122dp</dimen>
     <dimen name="fe_climate_seat_top">58dp</dimen>
-    <dimen name="fe_climate_seat_size">112dp</dimen>
+    <dimen name="fe_climate_seat_size">96dp</dimen>
     <dimen name="fe_climate_controls_top">172dp</dimen>
     <dimen name="fe_climate_fan_left">15dp</dimen>
     <dimen name="fe_climate_ac_left">83dp</dimen>
@@ -102,17 +102,11 @@
     <dimen name="fe_climate_control_visual_height">44dp</dimen>
     <dimen name="fe_range_title_left">20dp</dimen>
     <dimen name="fe_range_title_top">20dp</dimen>
-    <dimen name="fe_range_gauge_left">34dp</dimen>
-    <dimen name="fe_range_gauge_top">50dp</dimen>
-    <dimen name="fe_range_gauge_size">112dp</dimen>
+    <dimen name="fe_range_gauge_top">58dp</dimen>
+    <dimen name="fe_range_gauge_size">128dp</dimen>
     <dimen name="fe_range_gauge_stroke">8dp</dimen>
-    <dimen name="fe_range_distance_top">174dp</dimen>
-    <dimen name="fe_range_label_top">203dp</dimen>
-    <dimen name="fe_range_mode_touch_left">10dp</dimen>
-    <dimen name="fe_range_mode_touch_top">216dp</dimen>
-    <dimen name="fe_range_mode_touch_width">160dp</dimen>
-    <dimen name="fe_range_mode_visual_width">152dp</dimen>
-    <dimen name="fe_range_mode_visual_height">44dp</dimen>
+    <dimen name="fe_range_distance_top">198dp</dimen>
+    <dimen name="fe_range_label_top">227dp</dimen>
 
     <!-- Map overlays -->
     <dimen name="fe_maneuver_left">29dp</dimen>
@@ -170,6 +164,7 @@
 
     <!-- Typography -->
     <dimen name="fe_type_display">48sp</dimen>
+    <dimen name="fe_type_range_percent">42sp</dimen>
     <dimen name="fe_type_h1">32sp</dimen>
     <dimen name="fe_type_h2">24sp</dimen>
     <dimen name="fe_type_body_large">20sp</dimen>

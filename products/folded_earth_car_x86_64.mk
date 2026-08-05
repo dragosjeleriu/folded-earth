@@ -15,7 +15,8 @@ PRODUCT_PACKAGE_OVERLAYS += \
     vendor/foldedearth/overlay
 
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += \
-    vendor/foldedearth/overlay/packages/apps/Car/SystemUI/pods/systembar/standard/res
+    vendor/foldedearth/overlay/packages/apps/Car/SystemUI/pods/systembar/standard/res \
+    vendor/foldedearth/overlay/packages/apps/Car/SystemUI/pods/hvac/ui/res
 
 # Retain the complete stock AAOS multi-display product.
 $(call inherit-product, device/generic/car/sdk_car_md_x86_64.mk)
@@ -26,7 +27,9 @@ PRODUCT_PACKAGES += \
     FoldedEarthFrameworkRRO \
     FoldedEarthLauncherRRO \
     FoldedEarthCarServiceRRO \
-    FoldedEarthSystemUIRRO
+    FoldedEarthSystemUIRRO \
+    allowed_privapp_com.foldedearth.home \
+    allowed_default_com.foldedearth.home
 
 # Scalable UI requires this system feature.
 PRODUCT_COPY_FILES += \

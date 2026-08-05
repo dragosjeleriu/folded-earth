@@ -10,6 +10,7 @@ public final class DemoMediaRepository implements MediaRepository {
 
     private int mTrackIndex;
     private boolean mPlaying;
+    private Listener mListener;
 
     public DemoMediaRepository(Context context) {
         mContext = context.getApplicationContext();
@@ -37,11 +38,30 @@ public final class DemoMediaRepository implements MediaRepository {
     }
 
     @Override
+    public void start(Listener listener) {
+        mListener = listener;
+        notifyStateChanged();
+    }
+
+    @Override
+    public void stop() {
+        mListener = null;
+    }
+
+    private void notifyStateChanged() {
+        if (mListener != null) {
+            mListener.onMediaStateChanged(getState());
+        }
+    }
+
+    @Override
     public MediaUiState getState() {
         Track track = mTracks[mTrackIndex];
         return new MediaUiState(
                 true,
                 mPlaying,
+                null,
+                null,
                 R.drawable.forest_drive_album_art,
                 mContext.getString(track.mTitleResource),
                 mContext.getString(track.mArtistResource),
@@ -53,18 +73,20 @@ public final class DemoMediaRepository implements MediaRepository {
     @Override
     public void skipToPrevious() {
         mTrackIndex = (mTrackIndex + mTracks.length - 1) % mTracks.length;
+        notifyStateChanged();
     }
 
     @Override
     public void togglePlayback() {
         mPlaying = !mPlaying;
+        notifyStateChanged();
     }
 
     @Override
     public void skipToNext() {
         mTrackIndex = (mTrackIndex + 1) % mTracks.length;
+        notifyStateChanged();
     }
-
     private static final class Track {
         private final int mTitleResource;
         private final int mArtistResource;

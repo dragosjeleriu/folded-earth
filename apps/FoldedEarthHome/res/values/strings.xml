@@ -30,6 +30,11 @@
     <string name="fe_media_playing_announcement">Playback started</string>
     <string name="fe_media_paused_announcement">Playback paused</string>
     <string name="fe_media_next_announcement">Next track</string>
+    <string name="fe_media_unknown_title">Playing media</string>
+    <string name="fe_media_unknown_artist">Unknown artist</string>
+    <string name="fe_media_time_unknown">--:--</string>
+    <string name="fe_media_screen_unavailable">Media screen unavailable</string>
+    <string name="fe_calls_screen_unavailable">Calls screen unavailable</string>
     <string name="fe_play_description">Play</string>
     <string name="fe_pause_description">Pause</string>
     <string name="fe_previous_description">Previous track</string>
@@ -63,23 +68,36 @@
     <string name="fe_climate_unavailable_value">—</string>
     <string name="fe_climate_ac_label">A/C</string>
     <string name="fe_fan_level_description">Fan level %1$d</string>
+    <string name="fe_fan_off_label">OFF</string>
+    <string name="fe_fan_off_description">Fan off</string>
+    <string name="fe_fan_max_label">MAX</string>
+    <string name="fe_fan_max_description">Fan maximum</string>
     <string name="fe_air_conditioning_on">Air conditioning on</string>
     <string name="fe_air_conditioning_off">Air conditioning off</string>
     <string name="fe_seat_heating_level_description">Seat heating level %1$d</string>
     <string name="fe_climate_card_content_description">Climate %1$s%2$s, fan level %3$d</string>
+    <string name="fe_climate_panel_unavailable">Climate controls unavailable</string>
     <string name="fe_range_percent" formatted="false">78%</string>
     <string name="fe_range_percent_value">78</string>
     <string name="fe_range_percent_unit" formatted="false">%</string>
     <string name="fe_range_distance">236 km</string>
     <string name="fe_range_distance_format">%1$d km</string>
     <string name="fe_range_label">est. range</string>
+    <string name="fe_range_live_data">Live</string>
+    <string name="fe_range_unavailable_value">—</string>
+    <string name="fe_range_unavailable_distance">— km</string>
+    <string name="fe_range_card_unavailable_description">
+        Vehicle energy and estimated range unavailable
+    </string>
     <string name="fe_drive_mode">Eco</string>
     <string name="fe_drive_mode_eco">Eco</string>
     <string name="fe_drive_mode_comfort">Comfort</string>
     <string name="fe_drive_mode_sport">Sport</string>
     <string name="fe_range_unavailable_mode">Unavailable</string>
     <string name="fe_drive_mode_description">Drive mode %1$s. Activate to change</string>
-    <string name="fe_range_card_content_description">%1$d%% energy, estimated range %2$d km, %3$s mode</string>
+    <string name="fe_range_card_content_description">
+        %1$d%% energy, estimated range %2$d km
+    </string>
     <string name="fe_drive_mode_announcement">%1$s mode. Estimated range %2$d km</string>
     <string name="fe_turn_distance_value">1.2</string>
     <string name="fe_turn_distance_unit">km</string>

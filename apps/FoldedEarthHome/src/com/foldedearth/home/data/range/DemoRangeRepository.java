@@ -10,6 +10,7 @@ public final class DemoRangeRepository implements RangeRepository {
     private final Context mContext;
     private final DriveMode[] mDriveModes;
     private int mDriveModeIndex;
+    private Listener mListener;
 
     public DemoRangeRepository(Context context) {
         mContext = context.getApplicationContext();
@@ -19,6 +20,23 @@ public final class DemoRangeRepository implements RangeRepository {
                     new DriveMode(R.string.fe_drive_mode_comfort, 218),
                     new DriveMode(R.string.fe_drive_mode_sport, 194),
                 };
+    }
+
+    @Override
+    public void start(Listener listener) {
+        mListener = listener;
+        publishState();
+    }
+
+    @Override
+    public void stop() {
+        mListener = null;
+    }
+
+    private void publishState() {
+        if (mListener != null) {
+            mListener.onRangeStateChanged(getState());
+        }
     }
 
     @Override
@@ -34,6 +52,7 @@ public final class DemoRangeRepository implements RangeRepository {
     @Override
     public void cycleDriveMode() {
         mDriveModeIndex = (mDriveModeIndex + 1) % mDriveModes.length;
+        publishState();
     }
 
     private static final class DriveMode {

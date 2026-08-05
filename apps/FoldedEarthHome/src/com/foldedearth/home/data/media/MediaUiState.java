@@ -1,8 +1,13 @@
 package com.foldedearth.home.data.media;
 
+import android.graphics.Bitmap;
+import android.net.Uri;
+
 public final class MediaUiState {
     private final boolean mAvailable;
     private final boolean mPlaying;
+    private final Bitmap mArtworkBitmap;
+    private final Uri mArtworkUri;
     private final int mArtworkResource;
     private final String mTitle;
     private final String mArtist;
@@ -13,6 +18,8 @@ public final class MediaUiState {
     public MediaUiState(
             boolean available,
             boolean playing,
+            Bitmap artworkBitmap,
+            Uri artworkUri,
             int artworkResource,
             String title,
             String artist,
@@ -21,6 +28,8 @@ public final class MediaUiState {
             float progressFraction) {
         mAvailable = available;
         mPlaying = playing;
+        mArtworkBitmap = artworkBitmap;
+        mArtworkUri = artworkUri;
         mArtworkResource = artworkResource;
         mTitle = title;
         mArtist = artist;
@@ -35,6 +44,14 @@ public final class MediaUiState {
 
     public boolean isPlaying() {
         return mPlaying;
+    }
+
+    public Bitmap getArtworkBitmap() {
+        return mArtworkBitmap;
+    }
+
+    public Uri getArtworkUri() {
+        return mArtworkUri;
     }
 
     public int getArtworkResource() {

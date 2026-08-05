@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Folded Earth HVAC palette. Layout and state behavior remain stock AAOS. -->
+    <color name="hvac_background_color">#FF151C1A</color>
+    <color name="hvac_module_background_color">#FF172019</color>
+    <color name="hvac_fanspeed_bg_color">#FF0F1214</color>
+
+    <color name="hvac_fanspeed_off_active_bg">#FF8EA368</color>
+    <color name="hvac_fanspeed_off_active_text_color">#FF0F1214</color>
+    <color name="hvac_fanspeed_off_inactive_text_color">#FFD6D0C4</color>
+    <color name="hvac_fanspeed_segment_color">#FF8EA368</color>
+
+    <color name="hvac_icon_color">#FFD6D0C4</color>
+    <color name="hvac_icon_off_foreground_color">#FFD6D0C4</color>
+    <color name="hvac_icon_on_background_color">#FF56634D</color>
+    <color name="hvac_icon_on_foreground_color">#FFF7F3EA</color>
+    <color name="hvac_master_switch_color">#FFD6D0C4</color>
+
+    <color name="hvac_panel_handle_bar_color">#FF56634D</color>
+    <color name="hvac_seat_heat_level_drawable_off_fill_color">#FF3A4639</color>
+    <color name="hvac_seat_heat_level_drawable_on_fill_color">#FF8EA368</color>
+
+    <color name="hvac_temperature_control_icon_fill_color">#FF0F1214</color>
+    <color name="hvac_temperature_default_bg_color">#FFC24E3A</color>
+    <color name="hvac_temperature_level_1">#FF8EA368</color>
+    <color name="hvac_temperature_off_text_bg_color">#FF3A4639</color>
+
+    <style name="HvacTemperatureFont">
+        <item name="android:textSize">@dimen/temperature_bar_text_size</item>
+        <item name="android:textColor">#FF0F1214</item>
+    </style>
+</resources>

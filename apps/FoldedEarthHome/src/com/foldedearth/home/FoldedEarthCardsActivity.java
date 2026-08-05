@@ -6,25 +6,45 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.graphics.Bitmap;
+import android.net.Uri;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+
+import java.util.Objects;
 
 import com.foldedearth.home.data.call.CallRepository;
 import com.foldedearth.home.data.call.CallUiState;
-import com.foldedearth.home.data.call.DemoCallRepository;
+import com.foldedearth.home.data.call.UnavailableCallRepository;
+// import com.foldedearth.home.data.call.DemoCallRepository;
 import com.foldedearth.home.data.climate.ClimateRepository;
 import com.foldedearth.home.data.climate.ClimateUiState;
-import com.foldedearth.home.data.climate.DemoClimateRepository;
+import com.foldedearth.home.data.climate.CarClimateRepository;
 import com.foldedearth.home.data.destination.DemoDestinationRepository;
 import com.foldedearth.home.data.destination.DestinationRepository;
 import com.foldedearth.home.data.destination.DestinationUiState;
 import com.foldedearth.home.data.media.DemoMediaRepository;
+import com.foldedearth.home.data.media.MediaSessionRepository;
 import com.foldedearth.home.data.media.MediaRepository;
 import com.foldedearth.home.data.media.MediaUiState;
-import com.foldedearth.home.data.range.DemoRangeRepository;
+import com.foldedearth.home.data.range.CarRangeRepository;
 import com.foldedearth.home.data.range.RangeRepository;
 import com.foldedearth.home.data.range.RangeUiState;
 import com.foldedearth.home.widget.RangeGaugeView;
 
 public final class FoldedEarthCardsActivity extends Activity {
+    private static final String ACTION_MEDIA_TEMPLATE =
+                "android.car.intent.action.MEDIA_TEMPLATE";
+    private static final String ACTION_TOGGLE_HVAC_CONTROLS =
+                "android.car.intent.action.TOGGLE_HVAC_CONTROLS";
+
+    private static final String CAR_MEDIA_PACKAGE =
+                "com.android.car.media";
+    private static final String CAR_DIALER_PACKAGE =
+                "com.android.car.dialer";
+    private static final String CAR_SYSTEM_UI_PACKAGE =
+                "com.android.systemui";
+
     private MediaRepository mMediaRepository;
     private CallRepository mCallRepository;
     private DestinationRepository mDestinationRepository;
@@ -42,6 +62,10 @@ public final class FoldedEarthCardsActivity extends Activity {
     private ImageButton mPrevious;
     private ImageButton mPlayPause;
     private ImageButton mNext;
+    private MediaUiState mCurrentMediaState;
+    private Bitmap mRenderedArtworkBitmap;
+    private Uri mRenderedArtworkUri;
+    private int mRenderedArtworkResource = Integer.MIN_VALUE;
 
     private View mCallsCard;
     private TextView mContactInitials;
@@ -60,6 +84,7 @@ public final class FoldedEarthCardsActivity extends Activity {
     private TextView mClimateTemperatureValue;
     private TextView mClimateTemperatureUnit;
     private TextView mClimateFanLevel;
+    private TextView mClimateSeatLevel;
     private View mClimateFanAction;
     private View mClimateAcAction;
     private View mClimateSeatAction;
@@ -68,19 +93,21 @@ public final class FoldedEarthCardsActivity extends Activity {
     private RangeGaugeView mRangeGauge;
     private TextView mRangePercentValue;
     private TextView mRangeDistance;
-    private TextView mRangeDriveMode;
-    private View mRangeModeAction;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_folded_earth_cards);
 
-        mMediaRepository = new DemoMediaRepository(this);
-        mCallRepository = new DemoCallRepository(this);
+        mMediaRepository =
+                new MediaSessionRepository(
+                        this,
+                        new DemoMediaRepository(this));
+        mCallRepository = new UnavailableCallRepository(this);
+        // mCallRepository = new DemoCallRepository(this);
         mDestinationRepository = new DemoDestinationRepository(this);
-        mClimateRepository = new DemoClimateRepository(this);
-        mRangeRepository = new DemoRangeRepository(this);
+        mClimateRepository = new CarClimateRepository(this);
+        mRangeRepository = new CarRangeRepository(this);
         bindViews();
         bindActions();
         renderMedia(mMediaRepository.getState());
@@ -88,6 +115,22 @@ public final class FoldedEarthCardsActivity extends Activity {
         renderDestination(mDestinationRepository.getState());
         renderClimate(mClimateRepository.getState());
         renderRange(mRangeRepository.getState());
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        mMediaRepository.start(mMediaListener);
+        mClimateRepository.start(mClimateListener);
+        mRangeRepository.start(mRangeListener);
+    }
+
+    @Override
+    protected void onStop() {
+        mRangeRepository.stop();
+        mClimateRepository.stop();
+        mMediaRepository.stop();
+        super.onStop();
     }
 
     private void bindViews() {
@@ -123,39 +166,42 @@ public final class FoldedEarthCardsActivity extends Activity {
         mClimateFanAction = findViewById(R.id.fe_climate_fan_action);
         mClimateAcAction = findViewById(R.id.fe_climate_ac_action);
         mClimateSeatAction = findViewById(R.id.fe_climate_seat_action);
+        mClimateSeatLevel = findViewById(R.id.fe_climate_seat_level);
 
         mRangeCard = findViewById(R.id.fe_range_card);
         mRangeGauge = findViewById(R.id.fe_range_gauge);
         mRangePercentValue = findViewById(R.id.fe_range_percent_value);
         mRangeDistance = findViewById(R.id.fe_range_distance);
-        mRangeDriveMode = findViewById(R.id.fe_range_drive_mode);
-        mRangeModeAction = findViewById(R.id.fe_range_mode_action);
     }
 
     private void bindActions() {
+        mMediaCard.setOnClickListener(view -> openMediaScreen());
+        mCallsCard.setOnClickListener(view -> openCallsScreen());
+        mClimateCard.setOnClickListener(view -> openClimatePanel());
+
         mPrevious.setOnClickListener(
                 view -> {
-                    mMediaRepository.skipToPrevious();
-                    renderMedia(mMediaRepository.getState());
-                    announceMediaAction(R.string.fe_media_previous_announcement);
+                mMediaRepository.skipToPrevious();
+                announceMediaAction(R.string.fe_media_previous_announcement);
                 });
 
         mPlayPause.setOnClickListener(
                 view -> {
-                    mMediaRepository.togglePlayback();
-                    MediaUiState state = mMediaRepository.getState();
-                    renderMedia(state);
-                    announceMediaAction(
-                            state.isPlaying()
-                                    ? R.string.fe_media_playing_announcement
-                                    : R.string.fe_media_paused_announcement);
+                boolean requestedPlaying =
+                        mCurrentMediaState == null || !mCurrentMediaState.isPlaying();
+
+                mMediaRepository.togglePlayback();
+
+                announceMediaAction(
+                        requestedPlaying
+                                ? R.string.fe_media_playing_announcement
+                                : R.string.fe_media_paused_announcement);
                 });
 
         mNext.setOnClickListener(
                 view -> {
-                    mMediaRepository.skipToNext();
-                    renderMedia(mMediaRepository.getState());
-                    announceMediaAction(R.string.fe_media_next_announcement);
+                mMediaRepository.skipToNext();
+                announceMediaAction(R.string.fe_media_next_announcement);
                 });
 
         mCallButton.setOnClickListener(
@@ -213,27 +259,16 @@ public final class FoldedEarthCardsActivity extends Activity {
                                     R.string.fe_seat_heating_level_description,
                                     state.getSeatHeatingLevel()));
                 });
-
-        mRangeModeAction.setOnClickListener(
-                view -> {
-                    mRangeRepository.cycleDriveMode();
-                    RangeUiState state = mRangeRepository.getState();
-                    renderRange(state);
-                    announceRangeAction(state);
-                });
     }
 
     private void renderMedia(MediaUiState state) {
+        mCurrentMediaState = state;
         mTitle.setText(state.getTitle());
         mArtist.setText(state.getArtist());
         mElapsed.setText(state.getElapsed());
         mDuration.setText(state.getDuration());
 
-        if (state.getArtworkResource() != 0) {
-            mArtwork.setImageResource(state.getArtworkResource());
-        } else {
-            mArtwork.setImageDrawable(null);
-        }
+        renderMediaArtwork(state);
 
         mPrevious.setEnabled(state.isAvailable());
         mPlayPause.setEnabled(state.isAvailable());
@@ -266,6 +301,32 @@ public final class FoldedEarthCardsActivity extends Activity {
                     mProgressValue.getLayoutParams().width = progressWidth;
                     mProgressValue.requestLayout();
                 });
+    }
+
+    private void renderMediaArtwork(MediaUiState state) {
+        Bitmap bitmap = state.getArtworkBitmap();
+        Uri uri = state.getArtworkUri();
+        int resource = state.getArtworkResource();
+
+        if (bitmap == mRenderedArtworkBitmap
+                && Objects.equals(uri, mRenderedArtworkUri)
+                && resource == mRenderedArtworkResource) {
+                return;
+        }
+
+        mRenderedArtworkBitmap = bitmap;
+        mRenderedArtworkUri = uri;
+        mRenderedArtworkResource = resource;
+
+        mArtwork.setImageDrawable(null);
+
+        if (bitmap != null) {
+                mArtwork.setImageBitmap(bitmap);
+        } else if (uri != null) {
+                mArtwork.setImageURI(uri);
+        } else if (resource != 0) {
+                mArtwork.setImageResource(resource);
+        }
     }
 
     private void renderCall(CallUiState state) {
@@ -303,17 +364,51 @@ public final class FoldedEarthCardsActivity extends Activity {
     private void renderClimate(ClimateUiState state) {
         mClimateTemperatureValue.setText(state.getTemperatureValue());
         mClimateTemperatureUnit.setText(state.getTemperatureUnit());
-        mClimateFanLevel.setText(Integer.toString(state.getFanLevel()));
+
+        int rawFanLevel = state.getFanLevel();
+
+        boolean fanOff =
+                !state.isClimatePowerOn() || rawFanLevel <= 1;
+        boolean fanMaximum =
+                state.isClimatePowerOn() && rawFanLevel >= 6;
+
+        String fanLabel;
+        String fanDescription;
+
+        if (fanOff) {
+                fanLabel = getString(R.string.fe_fan_off_label);
+                fanDescription = getString(R.string.fe_fan_off_description);
+        } else if (fanMaximum) {
+                fanLabel = getString(R.string.fe_fan_max_label);
+                fanDescription = getString(R.string.fe_fan_max_description);
+        } else {
+                int displayedLevel = rawFanLevel - 1;
+                fanLabel = Integer.toString(displayedLevel);
+                fanDescription =
+                        getString(
+                                R.string.fe_fan_level_description,
+                                displayedLevel);
+        }
+
+        mClimateFanLevel.setText(fanLabel);
+        mClimateFanAction.setActivated(state.isAvailable() && !fanOff);
+        mClimateFanAction.setContentDescription(fanDescription);
+        mClimateSeatLevel.setText(Integer.toString(state.getSeatHeatingLevel()));
 
         mClimateFanAction.setEnabled(state.isAvailable());
         mClimateAcAction.setEnabled(state.isAvailable());
         mClimateSeatAction.setEnabled(state.isAvailable());
-        mClimateFanAction.setActivated(state.getFanLevel() > 0);
-        mClimateAcAction.setActivated(state.isAirConditioningOn());
-        mClimateSeatAction.setActivated(state.getSeatHeatingLevel() > 0);
+        mClimateFanAction.setActivated(
+                state.isAvailable() && state.isClimatePowerOn());
 
-        mClimateFanAction.setContentDescription(
-                getString(R.string.fe_fan_level_description, state.getFanLevel()));
+        mClimateAcAction.setActivated(
+                state.isAvailable()
+                        && state.isClimatePowerOn()
+                        && state.isAirConditioningOn());
+
+        mClimateSeatAction.setActivated(
+                state.isAvailable() && state.getSeatHeatingLevel() > 0);
+
         mClimateAcAction.setContentDescription(
                 getString(
                         state.isAirConditioningOn()
@@ -332,21 +427,27 @@ public final class FoldedEarthCardsActivity extends Activity {
     }
 
     private void renderRange(RangeUiState state) {
-        mRangeGauge.setProgress(state.getEnergyPercent());
-        mRangePercentValue.setText(Integer.toString(state.getEnergyPercent()));
-        mRangeDistance.setText(
-                getString(R.string.fe_range_distance_format, state.getEstimatedRangeKm()));
-        mRangeDriveMode.setText(state.getDriveMode());
+        if (!state.isAvailable()) {
+                mRangeGauge.setProgress(0);
+                mRangePercentValue.setText(R.string.fe_range_unavailable_value);
+                mRangeDistance.setText(R.string.fe_range_unavailable_distance);
+                mRangeCard.setContentDescription(
+                        getString(R.string.fe_range_card_unavailable_description));
+                return;
+        }
 
-        mRangeModeAction.setEnabled(state.isAvailable());
-        mRangeModeAction.setContentDescription(
-                getString(R.string.fe_drive_mode_description, state.getDriveMode()));
+        mRangeGauge.setProgress(state.getEnergyPercent());
+        mRangePercentValue.setText(
+                Integer.toString(state.getEnergyPercent()));
+        mRangeDistance.setText(
+                getString(
+                        R.string.fe_range_distance_format,
+                        state.getEstimatedRangeKm()));
         mRangeCard.setContentDescription(
                 getString(
                         R.string.fe_range_card_content_description,
                         state.getEnergyPercent(),
-                        state.getEstimatedRangeKm(),
-                        state.getDriveMode()));
+                        state.getEstimatedRangeKm()));
     }
 
     private void announceMediaAction(int stringResource) {
@@ -370,12 +471,73 @@ public final class FoldedEarthCardsActivity extends Activity {
         root.announceForAccessibility(announcement);
     }
 
-    private void announceRangeAction(RangeUiState state) {
-        View root = findViewById(R.id.fe_cards_root);
-        root.announceForAccessibility(
-                getString(
-                        R.string.fe_drive_mode_announcement,
-                        state.getDriveMode(),
-                        state.getEstimatedRangeKm()));
+    private void openMediaScreen() {
+        Intent intent =
+                new Intent(ACTION_MEDIA_TEMPLATE)
+                        .setPackage(CAR_MEDIA_PACKAGE)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+
+        try {
+                startActivity(intent);
+        } catch (ActivityNotFoundException | SecurityException exception) {
+                mMediaCard.announceForAccessibility(
+                        getString(R.string.fe_media_screen_unavailable));
+        }
     }
+
+    private void openCallsScreen() {
+        Intent intent =
+                new Intent(Intent.ACTION_DIAL)
+                        .setPackage(CAR_DIALER_PACKAGE)
+                        .addFlags(
+                                Intent.FLAG_ACTIVITY_NEW_TASK
+                                        | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+
+        try {
+                startActivity(intent);
+        } catch (ActivityNotFoundException | SecurityException exception) {
+                mCallsCard.announceForAccessibility(
+                        getString(R.string.fe_calls_screen_unavailable));
+        }
+    }
+
+    private void openClimatePanel() {
+        Intent intent =
+                new Intent(ACTION_TOGGLE_HVAC_CONTROLS)
+                        .setPackage(CAR_SYSTEM_UI_PACKAGE);
+
+        try {
+            sendBroadcast(intent);
+        } catch (SecurityException exception) {
+            mClimateCard.announceForAccessibility(
+                    getString(R.string.fe_climate_panel_unavailable));
+        }
+    }
+
+    private final MediaRepository.Listener mMediaListener =
+        state ->
+                runOnUiThread(
+                        () -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                renderMedia(state);
+                            }
+                        });
+
+    private final ClimateRepository.Listener mClimateListener =
+        state ->
+                runOnUiThread(
+                        () -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                renderClimate(state);
+                            }
+                        });
+
+    private final RangeRepository.Listener mRangeListener =
+        state ->
+                runOnUiThread(
+                        () -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                renderRange(state);
+                            }
+                        });
 }
