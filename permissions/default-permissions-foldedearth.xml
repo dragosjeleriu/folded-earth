@@ -3,6 +3,6 @@
     <exception package="com.foldedearth.home">
         <permission
             name="android.car.permission.CAR_ENERGY"
-            fixed="false" />
+            fixed="true" />
     </exception>
 </exceptions>

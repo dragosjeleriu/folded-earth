@@ -268,7 +268,8 @@
         android:clickable="true"
         android:contentDescription="@string/fe_reset_map_description"
         android:defaultFocusHighlightEnabled="false"
-        android:focusable="true">
+        android:focusable="true"
+        android:nextFocusForward="@id/fe_zoom_in">
 
         <FrameLayout
             android:layout_width="@dimen/fe_compass_size"
@@ -316,7 +317,8 @@
             android:clickable="true"
             android:contentDescription="@string/fe_zoom_in_description"
             android:defaultFocusHighlightEnabled="false"
-            android:focusable="true">
+            android:focusable="true"
+            android:nextFocusForward="@id/fe_zoom_out">
 
             <TextView
                 android:layout_width="@dimen/fe_zoom_width"
@@ -341,7 +343,8 @@
             android:clickable="true"
             android:contentDescription="@string/fe_zoom_out_description"
             android:defaultFocusHighlightEnabled="false"
-            android:focusable="true">
+            android:focusable="true"
+            android:nextFocusForward="@id/fe_compass_control">
 
             <TextView
                 android:layout_width="@dimen/fe_zoom_width"

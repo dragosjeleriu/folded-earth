@@ -273,6 +273,8 @@ public final class FoldedEarthCardsActivity extends Activity {
         mPrevious.setEnabled(state.isAvailable());
         mPlayPause.setEnabled(state.isAvailable());
         mNext.setEnabled(state.isAvailable());
+        mMediaCard.setNextFocusForwardId(
+                state.isAvailable() ? R.id.fe_media_previous : R.id.fe_calls_card);
         mArtwork.setAlpha(state.isAvailable() ? 1f : 0.45f);
 
         mPlayPause.setImageResource(
@@ -336,6 +338,7 @@ public final class FoldedEarthCardsActivity extends Activity {
 
         mCallButton.setEnabled(state.isAvailable() && !state.isCallActive());
         mHangupButton.setEnabled(state.isAvailable() && state.isCallActive());
+        updateCallFocusRouting();
         mCallButton.setContentDescription(
                 getString(R.string.fe_call_contact_description, state.getName()));
         mHangupButton.setContentDescription(
@@ -352,6 +355,7 @@ public final class FoldedEarthCardsActivity extends Activity {
         mDestinationSummary.setText(state.getSummary());
         mDestinationActionLabel.setText(state.getActionLabel());
         mDestinationAction.setEnabled(state.isAvailable() && !state.isNavigating());
+        updateCallFocusRouting();
         mDestinationAction.setContentDescription(
                 getString(R.string.fe_navigate_to_description, state.getName()));
         mDestinationCard.setContentDescription(
@@ -391,15 +395,16 @@ public final class FoldedEarthCardsActivity extends Activity {
         }
 
         mClimateFanLevel.setText(fanLabel);
-        mClimateFanAction.setActivated(state.isAvailable() && !fanOff);
         mClimateFanAction.setContentDescription(fanDescription);
         mClimateSeatLevel.setText(Integer.toString(state.getSeatHeatingLevel()));
 
         mClimateFanAction.setEnabled(state.isAvailable());
         mClimateAcAction.setEnabled(state.isAvailable());
         mClimateSeatAction.setEnabled(state.isAvailable());
+        mClimateCard.setNextFocusForwardId(
+                state.isAvailable() ? R.id.fe_climate_fan_action : R.id.fe_media_card);
         mClimateFanAction.setActivated(
-                state.isAvailable() && state.isClimatePowerOn());
+                state.isAvailable() && !fanOff);
 
         mClimateAcAction.setActivated(
                 state.isAvailable()
@@ -418,12 +423,35 @@ public final class FoldedEarthCardsActivity extends Activity {
                 getString(
                         R.string.fe_seat_heating_level_description,
                         state.getSeatHeatingLevel()));
-        mClimateCard.setContentDescription(
-                getString(
-                        R.string.fe_climate_card_content_description,
-                        state.getTemperatureValue(),
-                        state.getTemperatureUnit(),
-                        state.getFanLevel()));
+        if (state.isAvailable()) {
+                mClimateCard.setContentDescription(
+                        getString(
+                                R.string.fe_climate_card_content_description,
+                                state.getTemperatureValue(),
+                                state.getTemperatureUnit(),
+                                fanDescription));
+        } else {
+                mClimateCard.setContentDescription(
+                        getString(R.string.fe_climate_card_unavailable_description));
+        }
+    }
+
+    private void updateCallFocusRouting() {
+        int nextAfterCalls =
+                mDestinationAction.isEnabled()
+                        ? R.id.fe_destination_action
+                        : R.id.fe_climate_card;
+
+        mCallButton.setNextFocusForwardId(nextAfterCalls);
+        mHangupButton.setNextFocusForwardId(nextAfterCalls);
+
+        if (mCallButton.isEnabled()) {
+                mCallsCard.setNextFocusForwardId(R.id.fe_call_button);
+        } else if (mHangupButton.isEnabled()) {
+                mCallsCard.setNextFocusForwardId(R.id.fe_hangup_button);
+        } else {
+                mCallsCard.setNextFocusForwardId(nextAfterCalls);
+        }
     }
 
     private void renderRange(RangeUiState state) {

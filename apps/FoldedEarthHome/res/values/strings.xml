@@ -75,7 +75,8 @@
     <string name="fe_air_conditioning_on">Air conditioning on</string>
     <string name="fe_air_conditioning_off">Air conditioning off</string>
     <string name="fe_seat_heating_level_description">Seat heating level %1$d</string>
-    <string name="fe_climate_card_content_description">Climate %1$s%2$s, fan level %3$d</string>
+    <string name="fe_climate_card_content_description">Climate %1$s%2$s, %3$s</string>
+    <string name="fe_climate_card_unavailable_description">Climate data unavailable</string>
     <string name="fe_climate_panel_unavailable">Climate controls unavailable</string>
     <string name="fe_range_percent" formatted="false">78%</string>
     <string name="fe_range_percent_value">78</string>
