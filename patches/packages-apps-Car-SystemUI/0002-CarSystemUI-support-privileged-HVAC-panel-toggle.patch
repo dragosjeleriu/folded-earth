@@ -1,0 +1,132 @@
+From e41ed0e5b86ac7774e992647ce5fb018213de26d Mon Sep 17 00:00:00 2001
+From: Dragos-Mircea Jeleriu <dragos.jeleriu@in-tech.com>
+Date: Thu, 6 Aug 2026 01:56:44 +0300
+Subject: [PATCH 2/2] CarSystemUI: support privileged HVAC panel toggle
+
+Change-Id: I7e4cb32200c957b11a74402f7c77154a0648bb7e
+---
+ .../systemui/car/hvac/HvacConstants.java      |  4 +++
+ .../hvac/HvacPanelOverlayViewMediator.java    | 29 ++++++++++++++++---
+ .../HvacPanelOverlayViewMediatorTest.java     | 20 +++++++++++++
+ 3 files changed, 49 insertions(+), 4 deletions(-)
+
+diff --git a/pods/hvac/controller/src/com/android/systemui/car/hvac/HvacConstants.java b/pods/hvac/controller/src/com/android/systemui/car/hvac/HvacConstants.java
+index 652f9d773..35c06718f 100644
+--- a/pods/hvac/controller/src/com/android/systemui/car/hvac/HvacConstants.java
++++ b/pods/hvac/controller/src/com/android/systemui/car/hvac/HvacConstants.java
+@@ -18,6 +18,10 @@ package com.android.systemui.car.hvac;
+ 
+ /** Constants related to HVAC. */
+ public class HvacConstants {
++    /** Broadcast action requesting that CarSystemUI toggle the HVAC panel. */
++    public static final String ACTION_TOGGLE_HVAC_CONTROLS =
++            "android.car.intent.action.TOGGLE_HVAC_CONTROLS";
++
+     /** Qualifier name for the list of system bar names that host HVAC components. */
+     public static final String HVAC_SYSTEM_BAR_NAMES = "HvacSystemBarNames";
+ 
+diff --git a/pods/hvac/ui/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediator.java b/pods/hvac/ui/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediator.java
+index 555c0864a..0d7fa7028 100644
+--- a/pods/hvac/ui/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediator.java
++++ b/pods/hvac/ui/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediator.java
+@@ -16,9 +16,13 @@
+ 
+ package com.android.systemui.car.hvac;
+ 
++import static android.content.Context.RECEIVER_EXPORTED;
++
++import static com.android.systemui.car.hvac.HvacConstants.ACTION_TOGGLE_HVAC_CONTROLS;
+ import static com.android.systemui.car.hvac.HvacConstants.HVAC_SYSTEM_BAR_NAMES;
+ import static com.android.systemui.car.window.OverlayPanelViewController.OVERLAY_FROM_BOTTOM_BAR;
+ 
++import android.Manifest;
+ import android.content.BroadcastReceiver;
+ import android.content.Context;
+ import android.content.Intent;
+@@ -64,13 +68,23 @@ public class HvacPanelOverlayViewMediator implements OverlayViewMediator {
+         }
+     };
+ 
++    @VisibleForTesting
++    final BroadcastReceiver mToggleBroadcastReceiver = new BroadcastReceiver() {
++        @Override
++        public void onReceive(Context context, Intent intent) {
++            if (DEBUG) Log.v(TAG, "onReceive toggle HVAC: " + intent);
++            if (ACTION_TOGGLE_HVAC_CONTROLS.equals(intent.getAction())) {
++                mHvacPanelOverlayViewController.toggle();
++            }
++        }
++    };
++
+     private final UserTracker.Callback mUserTrackerCallback = new UserTracker.Callback() {
+         @Override
+         public void onUserChanged(int newUser, Context userContext) {
+             mBroadcastDispatcher.unregisterReceiver(mBroadcastReceiver);
+-            mBroadcastDispatcher.registerReceiver(mBroadcastReceiver,
+-                    new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS), /* executor= */ null,
+-                    mUserTracker.getUserHandle());
++            mBroadcastDispatcher.unregisterReceiver(mToggleBroadcastReceiver);
++            registerBroadcastReceivers();
+         }
+     };
+ 
+@@ -95,10 +109,17 @@ public class HvacPanelOverlayViewMediator implements OverlayViewMediator {
+         mSystemBarNames.forEach(systemBarName -> mCarSystemBarController.registerBarTouchListener(
+                 systemBarName, mHvacPanelOverlayViewController.getDragCloseTouchListener()));
+ 
++        registerBroadcastReceivers();
++        mUserTracker.addCallback(mUserTrackerCallback, mContext.getMainExecutor());
++    }
++
++    private void registerBroadcastReceivers() {
+         mBroadcastDispatcher.registerReceiver(mBroadcastReceiver,
+                 new IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS), /* executor= */ null,
+                 mUserTracker.getUserHandle());
+-        mUserTracker.addCallback(mUserTrackerCallback, mContext.getMainExecutor());
++        mBroadcastDispatcher.registerReceiver(mToggleBroadcastReceiver,
++                new IntentFilter(ACTION_TOGGLE_HVAC_CONTROLS), mContext.getMainExecutor(),
++                mUserTracker.getUserHandle(), RECEIVER_EXPORTED, Manifest.permission.STATUS_BAR);
+     }
+ 
+     @Override
+diff --git a/tests/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediatorTest.java b/tests/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediatorTest.java
+index 069951b61..b62c0ad1e 100644
+--- a/tests/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediatorTest.java
++++ b/tests/src/com/android/systemui/car/hvac/HvacPanelOverlayViewMediatorTest.java
+@@ -16,6 +16,8 @@
+ 
+ package com.android.systemui.car.hvac;
+ 
++import static com.android.systemui.car.hvac.HvacConstants.ACTION_TOGGLE_HVAC_CONTROLS;
++
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.isNull;
+@@ -132,6 +134,24 @@ public class HvacPanelOverlayViewMediatorTest extends CarSysuiTestCase {
+         verify(mHvacPanelOverlayViewController, never()).toggle();
+     }
+ 
++    @Test
++    public void toggleHvacControlsIntent_togglesHvacPanel() {
++        Intent intent = new Intent(ACTION_TOGGLE_HVAC_CONTROLS);
++
++        mHvacPanelOverlayViewMediator.mToggleBroadcastReceiver.onReceive(getContext(), intent);
++
++        verify(mHvacPanelOverlayViewController).toggle();
++    }
++
++    @Test
++    public void unrelatedIntent_doesNotToggleHvacPanel() {
++        Intent intent = new Intent("com.android.systemui.car.UNRELATED");
++
++        mHvacPanelOverlayViewMediator.mToggleBroadcastReceiver.onReceive(getContext(), intent);
++
++        verify(mHvacPanelOverlayViewController, never()).toggle();
++    }
++
+     @Test
+     public void onUserChanged_unregistersAndRegistersBroadcastReceiver() {
+         // Capture the callback added to UserTracker during listener registration.
+-- 
+2.53.0
+

@@ -1,0 +1,211 @@
+From 4d96fbcf0753e88a99377dc83735903a2610c644 Mon Sep 17 00:00:00 2001
+From: Dragos-Mircea Jeleriu <dragos.jeleriu@in-tech.com>
+Date: Mon, 3 Aug 2026 01:35:13 +0300
+Subject: [PATCH 1/2] Fix Scalable UI selection for redirected tasks
+
+Change-Id: I8a37c5ea05cca78ac16079470981438a044806a7
+---
+ .../base/ButtonSelectionStateController.java  | 76 ++++++-------------
+ .../panel/TaskPanelInfoRepository.java        | 19 ++++-
+ .../panel/TaskPanelInfoRepositoryTest.java    | 17 +++++
+ 3 files changed, 57 insertions(+), 55 deletions(-)
+
+diff --git a/pods/systembar/base/controller/src/com/android/systemui/car/systembar/base/ButtonSelectionStateController.java b/pods/systembar/base/controller/src/com/android/systemui/car/systembar/base/ButtonSelectionStateController.java
+index f43b2ea42..2efd48caa 100644
+--- a/pods/systembar/base/controller/src/com/android/systemui/car/systembar/base/ButtonSelectionStateController.java
++++ b/pods/systembar/base/controller/src/com/android/systemui/car/systembar/base/ButtonSelectionStateController.java
+@@ -44,7 +44,6 @@ import com.android.systemui.car.wm.scalableui.ScalableUIUtils;
+ import com.android.systemui.car.wm.scalableui.panel.TaskPanelInfoRepository;
+ import com.android.systemui.dagger.SysUISingleton;
+ 
+-import java.util.Arrays;
+ import java.util.Collection;
+ import java.util.Collections;
+ import java.util.HashMap;
+@@ -53,7 +52,6 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Set;
+-import java.util.stream.Collectors;
+ 
+ /**
+  * CarSystemBarButtons can optionally have selection state that toggles certain visual indications
+@@ -209,46 +207,39 @@ public class ButtonSelectionStateController {
+      * seeing if they are a match based on panel visibility and task visibility on panels.
+      */
+     protected void panelTaskChanged(@NonNull Collection<String> changedPanelIds,
+-            @Nullable List<ComponentName> changedComponentNames) {
+-        List<ComponentName> changedComponentNamesFinal;
+-        Set<String> changedPackageNames;
+-        if (changedComponentNames == null || changedComponentNames.isEmpty()) {
+-            mSelectedButtonsForPanelApp.clear();
+-            changedComponentNamesFinal = mButtonsByComponentName.keySet().stream().toList();
+-            changedPackageNames = mButtonsByPackage.keySet();
+-        } else {
+-            changedComponentNamesFinal = changedComponentNames;
+-            changedPackageNames = changedComponentNamesFinal.stream().map(
+-                    ComponentName::getPackageName).collect(Collectors.toSet());
+-            mSelectedButtonsForPanelApp.removeIf(button ->
+-                    !Collections.disjoint(button.getComponentNames(), changedComponentNamesFinal)
+-                            || !Collections.disjoint(Arrays.asList(button.getPackages()),
+-                            changedPackageNames));
+-        }
+-
+-        changedComponentNamesFinal.forEach(componentName -> {
+-            mButtonsByComponentName.getOrDefault(componentName, new HashSet<>()).forEach(button -> {
+-                if (mTaskPanelInfoRepository.isComponentVisibleOnDisplay(componentName,
+-                        button.getDisplayId())) {
+-                    mSelectedButtonsForPanelApp.add(button);
+-                }
+-            });
+-        });
++        @Nullable List<ComponentName> changedComponentNames) {
++        mSelectedButtonsForPanelApp.clear();
+ 
+-        changedPackageNames.forEach(packageName -> {
+-            mButtonsByPackage.getOrDefault(packageName, new HashSet<>()).forEach(button -> {
+-                if (mTaskPanelInfoRepository.isPackageVisibleOnDisplay(packageName,
+-                        button.getDisplayId())) {
++        synchronized (mRegisteredViews) {
++            mRegisteredViews.forEach(button -> {
++                if (isButtonAppVisible(button)) {
+                     mSelectedButtonsForPanelApp.add(button);
+                 }
+             });
+-        });
++        }
+ 
+         // TODO(b/409398038): handle categories for ScalableUI
+-
+         updatePanelButtonsSelection();
+     }
+ 
++    private boolean isButtonAppVisible(CarSystemBarButton button) {
++        for (String packageName : button.getPackages()) {
++            if (mTaskPanelInfoRepository.isPackageVisibleOnDisplay(
++                    packageName, button.getDisplayId())) {
++                return true;
++            }
++        }
++
++        for (ComponentName componentName : button.getComponentNames()) {
++            if (mTaskPanelInfoRepository.isComponentVisibleOnDisplay(
++                    componentName, button.getDisplayId())) {
++                return true;
++            }
++        }
++
++        return false;
++    }
++
+     /**
+      * Determine which CarSystemBarButtons should be selected based on the current panel state
+      */
+@@ -278,24 +269,7 @@ public class ButtonSelectionStateController {
+             }
+         }
+ 
+-        boolean shouldSelectForApp = false;
+-        String[] packages = button.getPackages();
+-        for (String aPackage : packages) {
+-            if (mTaskPanelInfoRepository.isPackageVisibleOnDisplay(
+-                    aPackage, button.getDisplayId())) {
+-                shouldSelectForApp = true;
+-                break;
+-            }
+-        }
+-        List<ComponentName> componentNames = button.getComponentNames();
+-        for (ComponentName componentName : componentNames) {
+-            if (mTaskPanelInfoRepository.isComponentVisibleOnDisplay(
+-                    componentName,
+-                    button.getDisplayId())) {
+-                shouldSelectForApp = true;
+-                break;
+-            }
+-        }
++        boolean shouldSelectForApp = isButtonAppVisible(button);
+         // TODO(b/409398038): handle categories for ScalableUI
+         if (shouldSelectForApp) {
+             mSelectedButtonsForPanelApp.add(button);
+diff --git a/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepository.java b/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepository.java
+index 246c406f6..102f1ee0c 100644
+--- a/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepository.java
++++ b/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepository.java
+@@ -83,6 +83,19 @@ public class TaskPanelInfoRepository {
+         }
+     }
+ 
++    private boolean isTaskAssociatedWithPackage(
++        ActivityManager.RunningTaskInfo taskInfo, String packageName) {
++        boolean matchesTopActivity = taskInfo.topActivity != null
++                && Objects.equals(
++                        taskInfo.topActivity.getPackageName(), packageName);
++
++        boolean matchesTaskIdentity = taskInfo.realActivity != null
++                && Objects.equals(
++                        taskInfo.realActivity.getPackageName(), packageName);
++
++        return matchesTopActivity || matchesTaskIdentity;
++    }
++
+     /**
+      * Query if a specific package is currently visible on any panel.
+      */
+@@ -93,8 +106,7 @@ public class TaskPanelInfoRepository {
+                 if (taskInfo == null) {
+                     continue;
+                 }
+-                if (taskInfo.topActivity != null
+-                        && Objects.equals(taskInfo.topActivity.getPackageName(), packageName)) {
++                if (isTaskAssociatedWithPackage(taskInfo, packageName)) {
+                     return isPanelVisible(panelId);
+                 }
+             }
+@@ -112,8 +124,7 @@ public class TaskPanelInfoRepository {
+                 if (taskInfo == null) {
+                     continue;
+                 }
+-                if (taskInfo.topActivity != null
+-                        && Objects.equals(taskInfo.topActivity.getPackageName(), packageName)
++                if (isTaskAssociatedWithPackage(taskInfo, packageName)
+                         && taskInfo.displayId == displayId) {
+                     return isPanelVisible(panelId);
+                 }
+diff --git a/tests/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepositoryTest.java b/tests/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepositoryTest.java
+index 1f7fb0603..df27dcc08 100644
+--- a/tests/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepositoryTest.java
++++ b/tests/src/com/android/systemui/car/wm/scalableui/panel/TaskPanelInfoRepositoryTest.java
+@@ -55,6 +55,10 @@ public class TaskPanelInfoRepositoryTest extends CarSysuiTestCase {
+     private static final ComponentName TEST_COMPONENT_NAME_2 = new ComponentName("com.test.package",
+             "com.test.package.Activity2");
+     private static final int TEST_TASK_ID_1 = 10000;
++    private static final ComponentName TEST_TASK_IDENTITY_COMPONENT =
++        new ComponentName(
++                "com.test.taskowner",
++                "com.test.taskowner.DispatcherActivity");
+     private TaskPanelInfoRepository mTaskPanelInfoRepository;
+     private FakeExecutor mFakeExecutor;
+ 
+@@ -231,6 +235,19 @@ public class TaskPanelInfoRepositoryTest extends CarSysuiTestCase {
+                 TEST_COMPONENT_NAME_1, Display.DEFAULT_DISPLAY)).isFalse();
+     }
+ 
++    @Test
++    public void testIsPackageVisibleOnDisplay_matchesTaskIdentity() {
++        ActivityManager.RunningTaskInfo taskInfo =
++                createTaskInfo(TEST_COMPONENT_NAME_1, TEST_TASK_ID_1);
++        taskInfo.realActivity = TEST_TASK_IDENTITY_COMPONENT;
++
++        mTaskPanelInfoRepository.onTaskAppearedOnPanel(TEST_PANEL_ID, taskInfo);
++
++        assertThat(mTaskPanelInfoRepository.isPackageVisibleOnDisplay(
++                TEST_TASK_IDENTITY_COMPONENT.getPackageName(),
++                Display.DEFAULT_DISPLAY)).isTrue();
++    }
++
+     private ActivityManager.RunningTaskInfo createTaskInfo(ComponentName componentName, int id) {
+         ActivityManager.RunningTaskInfo taskInfo = new ActivityManager.RunningTaskInfo();
+         taskInfo.taskId = id;
+-- 
+2.53.0
+

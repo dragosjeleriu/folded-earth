@@ -1,0 +1,41 @@
+From c9ae54c4d60f68b66cb1d03a9b2a77d4870e9179 Mon Sep 17 00:00:00 2001
+From: Dragos-Mircea Jeleriu <dragos.jeleriu@in-tech.com>
+Date: Fri, 17 Jul 2026 22:49:45 +0300
+Subject: [PATCH] Fix car multi-display property partitions
+
+Change-Id: I748ec9ff909f2f05c651b472ccd09c207e55abc2
+---
+ common/car_md.mk | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/common/car_md.mk b/common/car_md.mk
+index 6b1830a..db72f23 100644
+--- a/common/car_md.mk
++++ b/common/car_md.mk
+@@ -40,10 +40,19 @@ PRODUCT_PACKAGES += CarServiceOverlayMdEmulatorOsDouble \
+     CarFrameworkResConfigMultiDisplayRRO
+ 
+ # Enable MZ audio by default
+-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+-    ro.vendor.simulateMultiZoneAudio=true \
+-    persist.sys.max_profiles=5 \
+-    com.android.car.internal.debug.num_auto_populated_users=1
++# PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
++#    ro.vendor.simulateMultiZoneAudio=true \
++#    persist.sys.max_profiles=5 \
++#    com.android.car.internal.debug.num_auto_populated_users=1
++
++#  CORRECT: Moves product configuration properties to /product
++PRODUCT_PRODUCT_PROPERTIES += \
++    com.android.car.internal.debug.num_auto_populated_users=1 \
++    persist.sys.max_profiles=5
++
++#  CORRECT: Moves vendor-specific properties to /vendor
++PRODUCT_VENDOR_PROPERTIES += \
++    ro.vendor.simulateMultiZoneAudio=true
+ 
+ PRODUCT_PACKAGES += \
+     MultiDisplayTest
+-- 
+2.53.0
+

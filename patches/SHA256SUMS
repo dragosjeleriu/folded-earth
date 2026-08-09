@@ -1,0 +1,3 @@
+82d0cdef617836907f68b335bf6d29ad4f7898f934b6944a1ba2783bce8b4691  device-generic-car/0001-Fix-car-multi-display-property-partitions.patch
+92b08ebd2030e382f4f989fa1c36e6374d9c4bf762b4b716559475be0253057b  packages-apps-Car-SystemUI/0001-Fix-Scalable-UI-selection-for-redirected-tasks.patch
+c271db01534f675be0a99b40ddc6739e91af1ddf0ee361b4468e284d715155ed  packages-apps-Car-SystemUI/0002-CarSystemUI-support-privileged-HVAC-panel-toggle.patch
