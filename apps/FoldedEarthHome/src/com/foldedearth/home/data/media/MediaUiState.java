@@ -35,7 +35,10 @@ public final class MediaUiState {
         mArtist = artist;
         mElapsed = elapsed;
         mDuration = duration;
-        mProgressFraction = Math.max(0f, Math.min(1f, progressFraction));
+        mProgressFraction =
+                Float.isFinite(progressFraction)
+                        ? Math.max(0f, Math.min(1f, progressFraction))
+                        : 0f;
     }
 
     public boolean isAvailable() {

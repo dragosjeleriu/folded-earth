@@ -1,0 +1,31 @@
+android_test {
+    name: "FoldedEarthHomeTests",
+
+    srcs: ["src/**/*.java"],
+
+    static_libs: [
+        "androidx.test.core",
+        "androidx.test.ext.junit",
+        "androidx.test.runner",
+        "androidx.test.uiautomator_uiautomator",
+        "truth",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+
+    platform_apis: true,
+    certificate: "platform",
+    manifest: "AndroidManifest.xml",
+    instrumentation_for: "FoldedEarthHome",
+
+    dex_preopt: {
+        enabled: false,
+    },
+
+    test_suites: [
+        "automotive-tests",
+        "device-tests",
+    ],
+}

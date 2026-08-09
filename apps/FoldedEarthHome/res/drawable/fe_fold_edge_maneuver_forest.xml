@@ -1,18 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="72dp" android:height="161dp" android:viewportWidth="72" android:viewportHeight="161">
     <!--
-    Right-side shadow. It is darkest beside the fold and becomes
-    transparent toward the physical panel edge.
-    -->
-    <path android:pathData="M67.32,15.56 L74.43,15.56 L72,72 Z">
-        <aapt:attr name="android:fillColor">
-            <gradient android:startX="64" android:startY="24" android:endX="72" android:endY="24" android:type="linear">
-                <item android:offset="0" android:color="@color/fe_fold_soft_shadow"/>
-                <item android:offset="1" android:color="@android:color/transparent"/>
-            </gradient>
-        </aapt:attr>
-    </path>
-    <!--
     Shadow on the panel side of the long diagonal. The gradient
     fades down and left into the underlying panel surface.
     -->
@@ -35,4 +23,37 @@
     <!-- Subtle material ridges, not shadows. -->
     <path android:fillColor="@android:color/transparent" android:pathData="M22.27,-1.13 L71.81,71.77" android:strokeColor="@color/fe_fold_edge_highlight" android:strokeLineCap="round" android:strokeWidth="0.75"/>
     <path android:fillColor="@android:color/transparent" android:pathData="M66.46,13.23 L72.09,72.34" android:strokeColor="@color/fe_card_stroke" android:strokeLineCap="round" android:strokeWidth="0.75"/>
+    <!--
+    Right-side shadow. It is darkest beside the fold and becomes
+    transparent toward the physical panel edge.
+    -->
+    <path android:pathData="M48.76,-0.93 L72.29,0.62 L72.29,12.38 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="62.7" android:startY="8.67" android:endX="66.72" android:endY="1.24" android:type="linear">
+                <item android:offset="0" android:color="@color/fe_fold_soft_shadow"/>
+                <item android:offset="1" android:color="@android:color/transparent"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!--
+    Shadow on the panel side of the long diagonal. The gradient
+    fades down and left into the underlying panel surface.
+    -->
+    <path android:pathData="M48.42,-0.42 L72,72 L66.41,64.71 L41.02,-1.86 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="63.94" android:startY="35.61" android:endX="56.81" android:endY="38.08" android:type="linear">
+                <item android:offset="0" android:color="@color/fe_fold_side_shadow"/>
+                <item android:offset="0.4" android:color="@color/fe_fold_soft_shadow"/>
+                <item android:offset="1" android:color="@android:color/transparent"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!--
+    Visible flap:
+    - (8,8) is the inset interior tip;
+    - (58,0) is the top corner;
+    - (72,72) lies on the physical panel edge.
+    -->
+    <path android:fillColor="@color/fe_forest_light" android:pathData="M48.42,-0.83 L72.17,12.5 L72,72 Z"/>
+    <path android:fillColor="@android:color/transparent" android:pathData="M49.07,0 L71.81,71.77" android:strokeColor="@color/fe_fold_edge_highlight" android:strokeLineCap="round" android:strokeWidth="0.75"/>
 </vector>

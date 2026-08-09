@@ -68,6 +68,58 @@
                 android:textSize="20sp" />
         </com.android.systemui.car.systembar.base.CarSystemBarButton>
 
+        <!--
+            The passenger-home controller swaps this button with the driver home button when
+            SystemUI is running on a secondary MUMD display. Keep both views in the overlay so
+            the platform's multi-display behavior remains intact.
+        -->
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
+            android:id="@id/passenger_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_fe_dock_item"
+            android:clickable="true"
+            android:contentDescription="@string/fe_dock_navigate"
+            android:focusable="true"
+            android:foreground="@drawable/bg_fe_dock_focus"
+            android:gravity="center"
+            android:minHeight="72dp"
+            android:minWidth="64dp"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            systemui:controller="com.android.systemui.car.systembar.passengerhome.PassengerHomeButtonController"
+            systemui:highlightWhenSelected="true"
+            systemui:intent="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x14000000;end"
+            systemui:systemBarDisableFlags="home">
+
+            <FrameLayout
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_fe_dock_icon"
+                android:duplicateParentState="true">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_fe_navigation"
+                    android:tint="@color/fe_dock_navigation_icon_tint" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:duplicateParentState="true"
+                android:fontFamily="sans"
+                android:includeFontPadding="false"
+                android:text="@string/fe_dock_navigate"
+                android:textColor="@color/fe_system_bar_foreground"
+                android:textSize="20sp" />
+        </com.android.systemui.car.systembar.base.CarSystemBarButton>
+
         <View
             android:layout_width="1dp"
             android:layout_height="56dp"
